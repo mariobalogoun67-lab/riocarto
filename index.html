@@ -251,7 +251,7 @@ $('pok').disabled=false};
 $('poubli').onclick=async()=>{const m=$('pmail').value.trim();if(!m){$('pmsg').textContent='Écrivez d’abord votre e-mail.';return}
 try{await sendPasswordResetEmail(auth,m);$('pmsg').textContent='Si un compte existe, un e-mail vient d’être envoyé.'}catch(e){dire(e)}};
 onAuthStateChanged(auth,async u=>{
-lien.textContent=u?'Se déconnecter':'Se connecter';
+lien.textContent=u?'Se déconnecter':'Se connecter';document.body.classList.toggle('invite',!u);
 if(u||visite)fermerPorte();else $('porte').hidden=false;
 if(!u)return;
 $('pmdp').value='';
@@ -259,6 +259,21 @@ if(u.displayName)$('nom').value=u.displayName;
 try{const d=await getDoc(doc(db,'clients',u.uid));if(d.exists()){$('qui').value=d.data().profil;$('qui').dispatchEvent(new Event('change'))}}catch(e){console.error(e)}});
 lien.onclick=async e=>{e.preventDefault();if(auth.currentUser){await signOut(auth);location.reload()}else $('porte').hidden=false};
 document.addEventListener('click',e=>{if(e.target.id==='copier'&&!auth.currentUser){e.stopPropagation();mode(true);$('porte').hidden=false;$('pmsg').textContent='Créez un compte ou connectez-vous pour commander.'}},true);
+</script>
+<style>
+.verrou{display:none;margin:16px 0;padding:18px;border:2px dashed var(--accent);border-radius:14px;text-align:center}
+body.invite .verrou{display:block}
+body.invite .grille article:nth-child(n+7),body.invite #plus,body.invite .reserve{display:none!important}
+body.invite .grille img{cursor:default}
+</style>
+<script>
+(()=>{document.body.classList.add('invite');
+const bloc=t=>{const d=document.createElement('div');d.className='verrou';d.innerHTML='<p>🔒 '+t+'</p><button class="plein">Créer un compte gratuit</button>';d.querySelector('button').onclick=()=>{document.getElementById('tcr').click();document.getElementById('porte').hidden=false};return d};
+document.querySelector('.grille').after(bloc('Créez un compte pour voir toutes les cartes, les agrandir et commander.'));
+const titre=document.getElementById('commander');const zone=document.createElement('div');zone.className='reserve';
+while(titre.nextElementSibling&&titre.nextElementSibling.id!=='apropos')zone.appendChild(titre.nextElementSibling);
+titre.after(bloc('La commande est réservée aux personnes connectées.'),zone);
+window.addEventListener('click',e=>{if(document.body.classList.contains('invite')&&e.target.matches('.grille img')){e.stopPropagation();document.querySelector('.grille+.verrou').scrollIntoView({block:'center'})}},true)})();
 </script>
 </body>
 </html>
