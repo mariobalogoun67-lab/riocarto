@@ -180,5 +180,54 @@ function galerie(){arts.forEach((a,n)=>a.hidden=filtre==='tout'?!tout&&n>5:a.dat
 fs.forEach(b=>b.onclick=()=>{filtre=b.dataset.f;fs.forEach(x=>x.setAttribute('aria-pressed',x===b));galerie()});plus.onclick=()=>{tout=true;galerie()};galerie();
 if('IntersectionObserver' in window){const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='';e.target.classList.add('voile');vu.unobserve(e.target)}}));document.querySelectorAll('h2,article,.cours li').forEach(el=>{el.style.opacity=0;vu.observe(el)})}
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCoWw9HR9CA1faqVXCGT4HSqwIaCLiQaoM",
+    authDomain: "riocarto-1307f.firebaseapp.com",
+    projectId: "riocarto-1307f",
+    storageBucket: "riocarto-1307f.firebasestorage.app",
+    messagingSenderId: "358048074230",
+    appId: "1:358048074230:web:1f4201adec54600b67dfd7",
+    measurementId: "G-HKL1Q3V685"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.RIOcartoFirebase = {
+    auth,
+    db,
+    signup: (email, pass) => createUserWithEmailAndPassword(auth, email, pass),
+    login: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
+    logout: () => signOut(auth),
+    onAuth: (cb) => onAuthStateChanged(auth, cb),
+    saveOrder: async (data) => {
+      const user = auth.currentUser;
+      if (!user) throw new Error("Connexion requise");
+      return addDoc(collection(db, "orders"), {
+        ...data,
+        userId: user.uid,
+        email: user.email,
+        createdAt: serverTimestamp()
+      });
+    }
+  };
+</script>
 </body>
 </html>
