@@ -63,7 +63,7 @@ dialog[open]{animation:pop .3s ease-out}
 </head>
 <body>
 <header>
-<nav><a href="#domaines">Domaines</a><a href="#galerie">Galerie</a><a href="#commander">Commander</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
+<nav><a href="#domaines">Domaines</a><a href="#interactive">Carte</a><a href="#galerie">Galerie</a><a href="#commander">Commander</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
 <div class="hero">
 <svg class="fond" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="iso"><path transform="translate(40 70) scale(0.8)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/><path transform="translate(40 70) scale(1.3)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/><path transform="translate(40 70) scale(1.8)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/><path transform="translate(40 70) scale(2.3)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/><path transform="translate(365 330) scale(0.8)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/><path transform="translate(365 330) scale(1.3)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/><path transform="translate(365 330) scale(1.8)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/><path transform="translate(365 330) scale(2.3)" d="M0-60C40-70 75-30 62 8S30 68-8 58-72 30-60-12-35-52 0-60Z"/></g><path class="rio" pathLength="1" d="M-20 410C80 350 130 500 225 445S330 370 420 415"/><path class="rio fin" pathLength="1" d="M-20 428C85 370 135 515 232 462S335 390 420 432"/></svg>
 <h1><img src="logo.png" alt="RIOcarto : cartographie, SIG, télédétection"></h1>
@@ -72,7 +72,11 @@ dialog[open]{animation:pop .3s ease-out}
 </div>
 </header>
 <main>
-<p id="domaines"><b>Domaines d’intervention :</b> eau, risques climatiques, environnement, télédétection, territoire et population.</p>
+<h2 id="domaines">Domaines d’intervention</h2>
+<div class="domaines"><span>Environnement et biodiversité</span><span>Eau et hydrologie</span><span>Climat et risques</span><span>Agriculture</span><span>Urbanisme et aménagement</span><span>Santé</span><span>Éducation</span><span>Transport et infrastructures</span><span>Énergie et mines</span><span>Géologie</span><span>Population et développement</span><span>Collectivités locales</span><span>Tourisme et culture</span><span>Commerce et entreprises</span><span>Recherche et mémoires</span></div>
+<h2 id="interactive">Carte interactive</h2>
+<p>Touchez un point pour voir les cartes réalisées sur ce territoire.</p>
+<div id="monde"></div>
 <h2 id="question">Quelle est votre question ?</h2>
 <p>Touchez-en une : la demande se prépare pour vous.</p>
 <div class="filtres questions">
@@ -132,21 +136,33 @@ dialog[open]{animation:pop .3s ease-out}
 <p><button id="plus">Voir plus</button></p>
 <h2>Comment commander ?</h2>
 <ol class="cours"><li><b>Votre demande</b>Vous décrivez la carte souhaitée.</li><li><b>Tarif</b>Le prix fixe s’affiche dans le formulaire de commande.</li><li><b>Réalisation</b>Nous préparons les données et concevons la carte.</li><li><b>Livraison</b>Vous recevez votre carte, prête à imprimer ou à partager.</li></ol>
+<h2 id="paiement">Moyens de paiement</h2>
+<div class="domaines"><span>MTN MoMo : 01 56 05 53 33</span><span>Moov Money : 01 55 13 26 89</span></div>
+<p>50 % à la commande, le solde à la livraison. Le paiement de l’acompte se fait au moment de la commande.</p>
 <h2 id="commander">Commander une carte</h2>
-<p>Remplissez la demande, puis envoyez-la par e-mail. Livraison en 3 à 5 jours, 2 retouches incluses, 50 % à la commande et le solde à la livraison.</p>
+<p>Remplissez la demande, payez l’acompte, puis envoyez votre commande. Livraison en 3 à 5 jours, 2 retouches incluses, 50 % à la commande et le solde à la livraison.</p>
 <label>Votre nom<input id="nom"></label>
 <label>Vous êtes<select id="qui"><option>Étudiant(e)</option><option>ONG</option><option>Bureau d’études</option><option>Mairie</option><option>Autre</option></select></label>
-<label>Type de carte<select id="type"><option value="">Choisissez…</option><option value="8000">Carte de localisation</option><option value="11000">Répartition de la population</option><option value="11000">Altitudes (élévation)</option><option value="13000">Température</option><option value="13000">Précipitations</option><option value="15000">Bassin versant et réseau hydrographique</option><option value="18000">Indice spectral (NDVI, NDWI, NDBI, NDSI…)</option><option value="23000">Occupation du sol</option><option value="23000">Carte bivariée ou bioclimatique</option><option value="28000">Rendu 3D</option></select></label>
+<label>Type de carte<select id="type"><option value="">Choisissez…</option><option value="8000">Carte de localisation</option><option value="11000">Répartition de la population</option><option value="11000">Altitudes (élévation)</option><option value="13000">Température</option><option value="13000">Précipitations</option><option value="15000">Bassin versant et réseau hydrographique</option><option value="18000">Indice spectral (NDVI, NDWI, NDBI, NDSI…)</option><option value="23000">Occupation du sol</option><option value="23000">Carte bivariée ou bioclimatique</option><option value="28000">Rendu 3D</option><option value="autre">Autre (à préciser)</option></select></label>
+<label id="lautre" hidden>Précisez le type de carte<input id="autre"></label>
 <div class="prixbox"><span>Prix</span><output id="prix">—</output></div>
 <label>Zone et thème de la carte<textarea id="besoin" rows="3"></textarea></label>
 <label>Délai souhaité<input id="delai"></label>
 <label>Joindre un exemple de carte souhaitée (facultatif)<input type="file" id="modele" accept="image/*,.pdf"></label>
 <img id="apercu" alt="Aperçu de votre exemple" hidden style="max-width:100%;max-height:260px;margin-top:8px">
-<p><small>Après « Envoyer par e-mail », ajoutez ce fichier en pièce jointe : il ne part pas automatiquement.</small></p>
-<p><button class="plein" id="copier">Copier ma demande</button></p>
+<p><small>Après l’envoi de la commande, ajoutez ce fichier en pièce jointe : il ne part pas automatiquement.</small></p>
+<p><button class="plein" id="copier">Continuer vers le paiement</button></p>
 <p><a id="wa" target="_blank" rel="noopener" hidden>Envoyer par e-mail</a></p>
 <p id="etat" role="status"></p>
 <textarea id="sortie" rows="6" hidden readonly aria-label="Votre demande"></textarea>
+<h3>Signaler mon paiement</h3>
+<label>Carte commandée<input id="pc"></label>
+<label>Paiement<select id="pt"><option>Acompte de 50 %</option><option>Solde de 50 %</option></select></label>
+<label>Moyen<select id="pm"><option>MTN Mobile Money</option><option>Moov Money</option></select></label>
+<label>Montant envoyé (FCFA)<input id="pa" inputmode="numeric"></label>
+<label>Référence de la transaction<input id="pr"></label>
+<p><button class="plein" id="signaler">Envoyer l’avis de paiement</button></p>
+<p id="pavis" role="status"></p>
 <h2 id="apropos">À propos</h2>
 <p>RIOcarto transforme des données de terrain et des images satellites en cartes claires, pour les étudiants, les ONG, les bureaux d’études et les mairies. Eau, risques, végétation, population : chaque carte répond à une question précise.</p>
 <h2 id="contact">Nous contacter</h2>
@@ -167,7 +183,7 @@ document.querySelectorAll('article').forEach(a=>a.hidden=b.dataset.f!=='tout'&&a
 const $=id=>document.getElementById(id);
 $('copier').onclick=async()=>{
 if(!$('type').value||!$('nom').value.trim()||!$('besoin').value.trim()){$('etat').textContent='Choisissez le type de carte, puis indiquez votre nom et votre besoin.';return}
-const t=`Demande de carte\nCarte : ${$('type').selectedOptions[0].text}\nPrix : ${tarif()}\nNom : ${$('nom').value}\nProfil : ${$('qui').value}\nBesoin : ${$('besoin').value}\nDélai : ${$('delai').value}`+($('modele').files[0]?`\nExemple : ${$('modele').files[0].name} (je le joins à cet e-mail)`:'');
+const t=`Demande de carte\nCarte : ${$('type').selectedOptions[0].text}${$('type').value==='autre'?' - '+$('autre').value:''}\nPrix : ${tarif()||'à confirmer'}\nNom : ${$('nom').value}\nProfil : ${$('qui').value}\nBesoin : ${$('besoin').value}\nDélai : ${$('delai').value}`+($('modele').files[0]?`\nExemple : ${$('modele').files[0].name} (je le joins à cet e-mail)`:'');
 $('wa').href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('Demande de carte')+'&body='+encodeURIComponent(t);$('wa').hidden=false;$('sortie').value=t;$('sortie').hidden=false;
 try{await navigator.clipboard.writeText(t);$('etat').textContent='Demande copiée.'}catch(e){$('sortie').select();$('etat').textContent='Sélectionnez le texte ci-dessous et copiez-le.'}};
 document.getElementById('modele').onchange=e=>{const f=e.target.files[0],i=document.getElementById('apercu');i.hidden=!(f&&f.type.startsWith('image/'));if(!i.hidden){const r=new FileReader();r.onload=()=>i.src=r.result;r.readAsDataURL(f)}};
@@ -211,6 +227,7 @@ if('IntersectionObserver' in window){const vu=new IntersectionObserver(es=>es.fo
 <label>Mot de passe (6 caractères minimum)<input id="pmdp" type="password" autocomplete="current-password"></label>
 <p><button class="valider large" id="pok">Se connecter</button></p>
 <p id="pmsg" role="status"></p>
+<div id="attente" hidden><p><button class="valider large" id="confirme">J’ai confirmé mon e-mail</button></p><p><button class="large" id="renvoi">Renvoyer l’e-mail</button></p></div>
 <p><button class="lien large" id="poubli">Mot de passe oublié ?</button></p>
 <p><button class="large" id="pvisite">Visiter uniquement</button></p>
 <p><small>Vos informations servent seulement à gérer votre compte, traiter vos commandes et vous contacter. Pour les faire supprimer : riocarto.riocarto@gmail.com</small></p>
@@ -223,7 +240,7 @@ document.getElementById('plogo').src=document.querySelector('.hero h1 img').src;
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile,sendEmailVerification} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCoWw9HR9CA1faqVXCGT4HSqwIaCLiQaoM",authDomain:"riocarto-1307f.firebaseapp.com",projectId:"riocarto-1307f",storageBucket:"riocarto-1307f.firebasestorage.app",messagingSenderId:"358048074230",appId:"1:358048074230:web:1f4201adec54600b67dfd7"});
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
@@ -243,22 +260,28 @@ $('pok').disabled=true;$('pmsg').textContent='Un instant…';
 try{
 if(creer){const {user}=await createUserWithEmailAndPassword(auth,mail,mdp);
 await updateProfile(user,{displayName:nom});
+sendEmailVerification(user).catch(dire);
 $('nom').value=nom;$('qui').value=profil;$('qui').dispatchEvent(new Event('change'));
 setDoc(doc(db,'clients',user.uid),{nom,profil,email:mail,inscription:serverTimestamp()}).catch(e=>console.error(e))}
 else await signInWithEmailAndPassword(auth,mail,mdp);
 $('pmsg').textContent=''}catch(e){dire(e)}
 $('pok').disabled=false};
+auth.languageCode='fr';
+$('confirme').onclick=async()=>{await auth.currentUser.reload();if(auth.currentUser.emailVerified)location.reload();else $('pmsg').textContent='Pas encore confirmé. Touchez d’abord le lien reçu.'};
+$('renvoi').onclick=()=>sendEmailVerification(auth.currentUser).then(()=>$('pmsg').textContent='E-mail renvoyé.').catch(dire);
 $('poubli').onclick=async()=>{const m=$('pmail').value.trim();if(!m){$('pmsg').textContent='Écrivez d’abord votre e-mail.';return}
 try{await sendPasswordResetEmail(auth,m);$('pmsg').textContent='Si un compte existe, un e-mail vient d’être envoyé.'}catch(e){dire(e)}};
 onAuthStateChanged(auth,async u=>{
-lien.textContent=u?'Se déconnecter':'Se connecter';document.body.classList.toggle('invite',!u);
-if(u||visite)fermerPorte();else $('porte').hidden=false;
+lien.textContent=u?'Se déconnecter':'Se connecter';const ok=!!(u&&u.emailVerified);document.body.classList.toggle('invite',!ok);
+$('attente').hidden=!u||ok;
+if(u&&!ok){$('porte').hidden=visite;$('pmsg').textContent='Un e-mail de confirmation a été envoyé à '+u.email+'. Touchez le lien (voyez aussi les spams).';return}
+if(ok||visite)fermerPorte();else $('porte').hidden=false;
 if(!u)return;
 $('pmdp').value='';
 if(u.displayName)$('nom').value=u.displayName;
 try{const d=await getDoc(doc(db,'clients',u.uid));if(d.exists()){$('qui').value=d.data().profil;$('qui').dispatchEvent(new Event('change'))}}catch(e){console.error(e)}});
 lien.onclick=async e=>{e.preventDefault();if(auth.currentUser){await signOut(auth);location.reload()}else $('porte').hidden=false};
-document.addEventListener('click',e=>{if(e.target.id==='copier'&&!auth.currentUser){e.stopPropagation();mode(true);$('porte').hidden=false;$('pmsg').textContent='Créez un compte ou connectez-vous pour commander.'}},true);
+document.addEventListener('click',e=>{if(e.target.id==='copier'&&!auth.currentUser?.emailVerified){e.stopPropagation();mode(true);$('porte').hidden=false;$('pmsg').textContent='Créez un compte ou connectez-vous pour commander.'}},true);
 </script>
 <style>
 .verrou{display:none;margin:16px 0;padding:18px;border:2px dashed var(--accent);border-radius:14px;text-align:center}
@@ -274,6 +297,77 @@ const titre=document.getElementById('commander');const zone=document.createEleme
 while(titre.nextElementSibling&&titre.nextElementSibling.id!=='apropos')zone.appendChild(titre.nextElementSibling);
 titre.after(bloc('La commande est réservée aux personnes connectées.'),zone);
 window.addEventListener('click',e=>{if(document.body.classList.contains('invite')&&e.target.matches('.grille img')){e.stopPropagation();document.querySelector('.grille+.verrou').scrollIntoView({block:'center'})}},true)})();
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>.domaines{display:flex;flex-wrap:wrap;gap:8px}.domaines span{padding:6px 14px;border:1px solid var(--trait);border-radius:30px}#monde{height:380px;border-radius:14px;border:1px solid var(--trait);position:relative;z-index:0}</style>
+<script>
+(()=>{const $=i=>document.getElementById(i);
+$('type').addEventListener('change',()=>{const a=$('type').value==='autre';$('lautre').hidden=!a;if(a)$('prix').textContent='Communiqué par e-mail'});
+$('signaler').onclick=()=>{if(!$('pc').value.trim()||!$('pa').value.trim()||!$('pr').value.trim()){$('pavis').textContent='Remplissez la carte, le montant et la référence.';return}
+const t=`Avis de paiement\nNom : ${$('nom').value}\nCarte : ${$('pc').value}\nType : ${$('pt').value}\nMoyen : ${$('pm').value}\nMontant : ${$('pa').value} FCFA\nRéférence : ${$('pr').value}`;
+$('pavis').textContent='Votre messagerie va s’ouvrir : envoyez l’e-mail pour nous prévenir.';location.href='mailto:riocarto.riocarto@gmail.com?subject=Avis%20de%20paiement&body='+encodeURIComponent(t)};
+if(!window.L){$('monde').textContent='La carte n’a pas pu se charger.';return}
+const m=L.map('monde',{scrollWheelZoom:false}).setView([12,15],1);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© OpenStreetMap'}).addTo(m);
+[[9.3,2.3,'Bénin','Occupation du sol, population, hydrographie, sécheresse'],[7.5,-5.5,'Côte d’Ivoire','Température et pluie'],[12.4,-1.2,'Burkina Faso','Végétation (NDVI)'],[15.4,18.7,'Tchad','Géologie'],[-3.07,37.35,'Tanzanie','Altitudes du Kilimandjaro'],[-13.2,34.3,'Malawi','Argile des sols'],[-18.2,35.5,'Mozambique','Précipitations'],[-22,24,'Botswana','Cours d’eau'],[30,31.5,'Égypte','Hauteur des bâtiments'],[50.6,4.6,'Belgique','Bilan hydrique'],[51,10,'Allemagne','Cours d’eau'],[28,84,'Népal','Précipitations'],[27.5,89.6,'Bhoutan','Végétation (NDVI)'],[24,90,'Bangladesh','Méthane'],[43,113,'Chine','Dioxyde de soufre'],[-10,-52,'Brésil','Productivité végétale']].forEach(([a,o,n,c])=>L.circleMarker([a,o],{radius:8,color:'#0b3a66',fillColor:'#118fc9',fillOpacity:.9}).addTo(m).bindPopup('<b>'+n+'</b><br>'+c))})();
+</script>
+<style>
+#porte{background:rgba(7,28,49,.35)}
+.ciel{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.sat{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100vw,50vh);display:grid;grid-template-columns:repeat(3,1fr);opacity:.72;animation:derive 30s ease-in-out infinite alternate}
+#porte .sat img{width:100%;margin:0;display:block}
+#porte .ciel .f{position:absolute;width:104px;margin:0;border:3px solid #fff;border-radius:10px;box-shadow:0 12px 30px #0008;animation:nager 7s ease-in-out infinite alternate}
+#porte .ciel .f1{left:-18px;top:5%;rotate:-9deg}#porte .ciel .f2{right:-16px;top:12%;rotate:8deg;animation-delay:-2s}
+#porte .ciel .f3{left:-10px;bottom:7%;rotate:7deg;animation-delay:-4s}#porte .ciel .f4{right:-14px;bottom:4%;rotate:-7deg;animation-delay:-5s}
+.n{position:absolute;width:46px;fill:#fff;font:600 13px sans-serif;text-anchor:middle;filter:drop-shadow(0 2px 4px #000a);animation:nager 5s ease-in-out infinite alternate}
+.n.a{left:8%;top:44%}.n.b{right:7%;top:62%;animation-delay:-3s}
+@keyframes nager{to{translate:0 -22px}}@keyframes derive{to{scale:1.12}}
+.credit{position:absolute;right:6px;bottom:2px;color:#fff;font-size:10px}
+#porte .boite{background:rgba(255,255,255,.93)}
+#porte .duo button{white-space:nowrap;font-size:14px;padding:10px 4px}
+#porte #pvisite{background:#f0ac4c;border-color:#f0ac4c;color:#071c31;font-weight:600}
+#wa,#sortie,#etat+textarea{display:none!important}
+#paie{position:fixed;inset:0;z-index:45;overflow:auto;background:var(--fond);padding:20px 16px 40px;animation:entrer .8s cubic-bezier(.7,0,.2,1) both}
+#paie[hidden]{display:none}#paie.sort{animation:sortir .6s cubic-bezier(.7,0,.2,1) both}
+@keyframes entrer{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes sortir{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+.feuille{max-width:520px;margin:auto}.feuille pre{white-space:pre-wrap;font:inherit;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:12px}
+.num{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;margin:8px 0}
+</style>
+<div id="paie" hidden><div class="feuille">
+<button id="retour">← Retour</button>
+<h2>Paiement de la commande</h2>
+<pre id="recap"></pre>
+<div class="prixbox"><span>Acompte (50 %)</span><output id="acompte"></output></div>
+<div id="payer">
+<p>Envoyez l’acompte à l’un de ces numéros, puis indiquez la référence reçue.</p>
+<div class="num"><span><b>MTN MoMo</b><br>01 56 05 53 33</span><button data-num="0156055333">Copier</button></div>
+<div class="num"><span><b>Moov Money</b><br>01 55 13 26 89</span><button data-num="0155132689">Copier</button></div>
+<label>Moyen utilisé<select id="qm"><option>MTN MoMo</option><option>Moov Money</option></select></label>
+<label>Référence de la transaction<input id="qr"></label>
+</div>
+<p><button class="plein" id="envoyer">Envoyer ma commande</button></p>
+<p id="qmsg" role="status"></p>
+</div></div>
+<script>
+(()=>{const $=i=>document.getElementById(i),paie=$('paie');let demande='';
+document.querySelector('#porte').insertAdjacentHTML('afterbegin','<div class="ciel"><div class="sat"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/1/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/1/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/1/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/2/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/2/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/2/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/3/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/3/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/3/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/4/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/4/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/4/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/5/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/5/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/5/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/6/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/6/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/6/5.jpeg"></div><img class="f f1" alt="" src="carte01.jpg"><img class="f f2" alt="" src="carte02.jpg"><img class="f f3" alt="" src="carte03.jpg"><img class="f f4" alt="" src="carte04.jpg"><svg class="n a" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 14 44 60 30 50 16 60Z"/><text x="30" y="11">N</text></svg><svg class="n b" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 14 44 60 30 50 16 60Z"/><text x="30" y="11">N</text></svg><span class="credit">Images satellites : NASA GIBS</span></div>');
+document.querySelector('#porte .pfond')?.remove();
+$('copier').addEventListener('click',()=>{
+if(!$('type').value||!$('nom').value.trim()||!$('besoin').value.trim())return;
+demande=$('sortie').value;$('etat').textContent='';
+const v=+$('type').value,total=v?v+($('qui').selectedIndex===0?0:5000):0;
+$('recap').textContent=demande;$('acompte').textContent=total?(total/2).toLocaleString('fr-FR')+' FCFA':'Après confirmation';
+$('payer').hidden=!total;$('qmsg').textContent='';paie.classList.remove('sort');paie.hidden=false;paie.scrollTop=0;document.body.style.overflow='hidden'});
+const fermer=()=>{paie.classList.add('sort');document.body.style.overflow='';setTimeout(()=>{paie.hidden=true;paie.classList.remove('sort')},600)};
+$('retour').onclick=fermer;
+paie.querySelectorAll('[data-num]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.num);b.textContent='Copié'}catch(e){}});
+$('envoyer').onclick=()=>{let t=demande;
+if(!$('payer').hidden){if(!$('qr').value.trim()){$('qmsg').textContent='Indiquez la référence de la transaction.';return}
+t+=`\nAcompte : ${$('acompte').textContent}\nMoyen : ${$('qm').value}\nRéférence : ${$('qr').value.trim()}`}
+$('qmsg').textContent='Votre messagerie s’ouvre : envoyez l’e-mail pour valider la commande. Sinon, écrivez à riocarto.riocarto@gmail.com.';
+location.href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('Commande de carte')+'&body='+encodeURIComponent(t)}})();
 </script>
 </body>
 </html>
