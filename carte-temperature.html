@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4fc58a73adc28c211301b8a6b584ef1c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <head><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+    <div style="position: fixed; top: 10px; left: 50%; transform: translateX(-50%); width: auto; 
+    background: white; border: 1.5px solid #333; z-index:9999; font-size:12px;
+    padding: 6px 15px; border-radius: 20px; font-family: sans-serif; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2); white-space: nowrap;">
+        <b>Température de l'air au Bénin</b><br>
+        <span style="font-size: 10px;">02 au 08 Mars 2024</span>
+    </div>
+    
+    <div style="position: fixed; bottom: 5px; right: 5px; z-index:9999; font-size:9px;
+    color: #444; font-family: sans-serif; text-align: right; background: rgba(255,255,255,0.7); padding: 2px 5px; border-radius: 3px;">
+        12/03/2026 | <b>BALOGOUN Gilchrist Mario</b>
+    </div>
+    
+<div style="position: fixed; bottom: 35px; left: 10px; width: auto; 
+background: white; border: 1px solid #777; z-index:9999; font-size:10px;
+padding: 5px; border-radius: 5px; font-family: sans-serif;">
+<i style="background: red; width: 7px; height: 7px; float: left; margin: 3px 4px 0 0; border-radius: 50%;"></i>Température > 35°C<br>
+<i style="background: orange; width: 7px; height: 7px; float: left; margin: 3px 4px 0 0; border-radius: 50%;"></i>Température ≤ 35°C
+</div>
+    
+            <div class="folium-map" id="map_4fc58a73adc28c211301b8a6b584ef1c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4fc58a73adc28c211301b8a6b584ef1c = L.map(
+                "map_4fc58a73adc28c211301b8a6b584ef1c",
+                {
+                    center: [9.3, 2.31],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6.5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9a735e91fad5e2286b9f84eba0b2c5a9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9a735e91fad5e2286b9f84eba0b2c5a9.addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+            var circle_marker_17d84bb3b4fe640131f9eaee68b3eb00 = L.circleMarker(
+                [11.29, 2.43],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_c8783b7327282c3653f1a239208c7744 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_23199defd6019cbcda0e13a578448852 = $(`<div id="html_23199defd6019cbcda0e13a578448852" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Banikoara</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.4°C</td></tr></table></div></div>`)[0];
+                popup_c8783b7327282c3653f1a239208c7744.setContent(html_23199defd6019cbcda0e13a578448852);
+            
+        
+
+        circle_marker_17d84bb3b4fe640131f9eaee68b3eb00.bindPopup(popup_c8783b7327282c3653f1a239208c7744)
+        ;
+
+        
+    
+    
+            var circle_marker_6a08a4f73b1a86705b491f1d04305ab0 = L.circleMarker(
+                [10.83, 2.83],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_8568168e88b39f583cc694f572034637 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d789f727709ffbb77c27912ecfb14b7f = $(`<div id="html_d789f727709ffbb77c27912ecfb14b7f" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Gogounou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.3°C</td></tr></table></div></div>`)[0];
+                popup_8568168e88b39f583cc694f572034637.setContent(html_d789f727709ffbb77c27912ecfb14b7f);
+            
+        
+
+        circle_marker_6a08a4f73b1a86705b491f1d04305ab0.bindPopup(popup_8568168e88b39f583cc694f572034637)
+        ;
+
+        
+    
+    
+            var circle_marker_f73fa2cbf2e0cac81607cf3c58829a11 = L.circleMarker(
+                [11.13, 2.93],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_19136a7701e1e18bf379bf7536d666a9 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7770427ecbff32280a9ed68372fba351 = $(`<div id="html_7770427ecbff32280a9ed68372fba351" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Kandi</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.7°C</td></tr></table></div></div>`)[0];
+                popup_19136a7701e1e18bf379bf7536d666a9.setContent(html_7770427ecbff32280a9ed68372fba351);
+            
+        
+
+        circle_marker_f73fa2cbf2e0cac81607cf3c58829a11.bindPopup(popup_19136a7701e1e18bf379bf7536d666a9)
+        ;
+
+        
+    
+    
+            var circle_marker_a336db794a8adc505afbfa05f718d2fb = L.circleMarker(
+                [12.06, 3.17],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_dcb01ea96e0e23c4eadd263262b4ede5 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_08f6599718958869ab015c667b51a15d = $(`<div id="html_08f6599718958869ab015c667b51a15d" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Karimama</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.5°C</td></tr></table></div></div>`)[0];
+                popup_dcb01ea96e0e23c4eadd263262b4ede5.setContent(html_08f6599718958869ab015c667b51a15d);
+            
+        
+
+        circle_marker_a336db794a8adc505afbfa05f718d2fb.bindPopup(popup_dcb01ea96e0e23c4eadd263262b4ede5)
+        ;
+
+        
+    
+    
+            var circle_marker_184be6cbfff3483f8f0fd1ef6cf09ddc = L.circleMarker(
+                [11.86, 3.38],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_92eb8e2cda0509262ecc8d4583ed7a27 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_0bc8b505b8ad31b50d573f061a1a9323 = $(`<div id="html_0bc8b505b8ad31b50d573f061a1a9323" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Malanville</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>42.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.4°C</td></tr></table></div></div>`)[0];
+                popup_92eb8e2cda0509262ecc8d4583ed7a27.setContent(html_0bc8b505b8ad31b50d573f061a1a9323);
+            
+        
+
+        circle_marker_184be6cbfff3483f8f0fd1ef6cf09ddc.bindPopup(popup_92eb8e2cda0509262ecc8d4583ed7a27)
+        ;
+
+        
+    
+    
+            var circle_marker_035bdf86e04cb7dd2b009a141926e13b = L.circleMarker(
+                [10.92, 3.69],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_5309908e0b8796e5ae4bc9f8073d80fe = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e311c9157b953d18107589868e7d6c67 = $(`<div id="html_e311c9157b953d18107589868e7d6c67" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Ségbana</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.7°C</td></tr></table></div></div>`)[0];
+                popup_5309908e0b8796e5ae4bc9f8073d80fe.setContent(html_e311c9157b953d18107589868e7d6c67);
+            
+        
+
+        circle_marker_035bdf86e04cb7dd2b009a141926e13b.bindPopup(popup_5309908e0b8796e5ae4bc9f8073d80fe)
+        ;
+
+        
+    
+    
+            var circle_marker_34a2a9e446a9792a44d79f4be327e6cc = L.circleMarker(
+                [10.17, 1.1],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_eec43fbf01bea4ac484e831429180b48 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_52d4ca6e48fee1ac7495449c781970f9 = $(`<div id="html_52d4ca6e48fee1ac7495449c781970f9" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Boukoumbé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr></table></div></div>`)[0];
+                popup_eec43fbf01bea4ac484e831429180b48.setContent(html_52d4ca6e48fee1ac7495449c781970f9);
+            
+        
+
+        circle_marker_34a2a9e446a9792a44d79f4be327e6cc.bindPopup(popup_eec43fbf01bea4ac484e831429180b48)
+        ;
+
+        
+    
+    
+            var circle_marker_98332fb76e67839d9760afcf4d713e3c = L.circleMarker(
+                [10.4, 1.05],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_04c2f837a51aa56ac935d05d95c207d2 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_89ae7a5fd257bd998e9df976e98feb52 = $(`<div id="html_89ae7a5fd257bd998e9df976e98feb52" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Cobly</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.2°C</td></tr></table></div></div>`)[0];
+                popup_04c2f837a51aa56ac935d05d95c207d2.setContent(html_89ae7a5fd257bd998e9df976e98feb52);
+            
+        
+
+        circle_marker_98332fb76e67839d9760afcf4d713e3c.bindPopup(popup_04c2f837a51aa56ac935d05d95c207d2)
+        ;
+
+        
+    
+    
+            var circle_marker_8f11f9edbbaeb05f3c949099b2a08ea0 = L.circleMarker(
+                [10.82, 2.1],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_4c5ccd0f733e3fe6007640e3d1a6c6ae = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_6dc20d5eb36c62ae66e02897e0e46664 = $(`<div id="html_6dc20d5eb36c62ae66e02897e0e46664" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Kérou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr></table></div></div>`)[0];
+                popup_4c5ccd0f733e3fe6007640e3d1a6c6ae.setContent(html_6dc20d5eb36c62ae66e02897e0e46664);
+            
+        
+
+        circle_marker_8f11f9edbbaeb05f3c949099b2a08ea0.bindPopup(popup_4c5ccd0f733e3fe6007640e3d1a6c6ae)
+        ;
+
+        
+    
+    
+            var circle_marker_6bddb775535767e61793d451be0729a2 = L.circleMarker(
+                [10.32, 1.68],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_3ef453b5df53c9aafc1429bf70f8c72f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_a101e0cc011d979d912ccb4f22ef2a17 = $(`<div id="html_a101e0cc011d979d912ccb4f22ef2a17" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Kouandé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr></table></div></div>`)[0];
+                popup_3ef453b5df53c9aafc1429bf70f8c72f.setContent(html_a101e0cc011d979d912ccb4f22ef2a17);
+            
+        
+
+        circle_marker_6bddb775535767e61793d451be0729a2.bindPopup(popup_3ef453b5df53c9aafc1429bf70f8c72f)
+        ;
+
+        
+    
+    
+            var circle_marker_d589809dcb6f87bf2414ad1635e7dd63 = L.circleMarker(
+                [10.66, 1.06],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_f9f1a0de884cc975316c2b20df5430ad = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_84c0ca699a4a02597b3bf16a4dc66cd3 = $(`<div id="html_84c0ca699a4a02597b3bf16a4dc66cd3" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Matéri</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>42.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.7°C</td></tr></table></div></div>`)[0];
+                popup_f9f1a0de884cc975316c2b20df5430ad.setContent(html_84c0ca699a4a02597b3bf16a4dc66cd3);
+            
+        
+
+        circle_marker_d589809dcb6f87bf2414ad1635e7dd63.bindPopup(popup_f9f1a0de884cc975316c2b20df5430ad)
+        ;
+
+        
+    
+    
+            var circle_marker_453501ed8a347022762fa500f72bb876 = L.circleMarker(
+                [10.3, 1.37],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_c0837db4718aedde10ed00a593210834 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_81e53b4f1d12942120561ef55b7aef6d = $(`<div id="html_81e53b4f1d12942120561ef55b7aef6d" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Natitingou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.2°C</td></tr></table></div></div>`)[0];
+                popup_c0837db4718aedde10ed00a593210834.setContent(html_81e53b4f1d12942120561ef55b7aef6d);
+            
+        
+
+        circle_marker_453501ed8a347022762fa500f72bb876.bindPopup(popup_c0837db4718aedde10ed00a593210834)
+        ;
+
+        
+    
+    
+            var circle_marker_ee9bff0e0cff0ece81960bcd88d7952e = L.circleMarker(
+                [10.22, 2.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_13474b98a9844a329b35bd2680da76a4 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_82aa4c0a509e0f0091e77592e56f514c = $(`<div id="html_82aa4c0a509e0f0091e77592e56f514c" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Pehunco</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.9°C</td></tr></table></div></div>`)[0];
+                popup_13474b98a9844a329b35bd2680da76a4.setContent(html_82aa4c0a509e0f0091e77592e56f514c);
+            
+        
+
+        circle_marker_ee9bff0e0cff0ece81960bcd88d7952e.bindPopup(popup_13474b98a9844a329b35bd2680da76a4)
+        ;
+
+        
+    
+    
+            var circle_marker_fd964776faae5b6d4c18e14ee62f97cd = L.circleMarker(
+                [10.62, 1.26],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_f4d8edc36c384e83cdb7c5757212d672 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_29e50ab6930131ea672d3051fa893e64 = $(`<div id="html_29e50ab6930131ea672d3051fa893e64" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Tanguiéta</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>41.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr></table></div></div>`)[0];
+                popup_f4d8edc36c384e83cdb7c5757212d672.setContent(html_29e50ab6930131ea672d3051fa893e64);
+            
+        
+
+        circle_marker_fd964776faae5b6d4c18e14ee62f97cd.bindPopup(popup_f4d8edc36c384e83cdb7c5757212d672)
+        ;
+
+        
+    
+    
+            var circle_marker_958be0ff6becb388e9bff90c41751227 = L.circleMarker(
+                [10.51, 1.32],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_c55470d3f392f9666aa908f4436db4a0 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_fd03ad8cc2c0cc5b2f5ff89174587a9f = $(`<div id="html_fd03ad8cc2c0cc5b2f5ff89174587a9f" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Toucountouna</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr></table></div></div>`)[0];
+                popup_c55470d3f392f9666aa908f4436db4a0.setContent(html_fd03ad8cc2c0cc5b2f5ff89174587a9f);
+            
+        
+
+        circle_marker_958be0ff6becb388e9bff90c41751227.bindPopup(popup_c55470d3f392f9666aa908f4436db4a0)
+        ;
+
+        
+    
+    
+            var circle_marker_9bd3684376e69f429bd484c8291540b0 = L.circleMarker(
+                [6.44, 2.35],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_284cfb3a9b65937fa76fed195c8cc81b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_bdb478f45e3a9fe5fef368292e21029f = $(`<div id="html_bdb478f45e3a9fe5fef368292e21029f" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Abomey-Calavi</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.6°C</td></tr></table></div></div>`)[0];
+                popup_284cfb3a9b65937fa76fed195c8cc81b.setContent(html_bdb478f45e3a9fe5fef368292e21029f);
+            
+        
+
+        circle_marker_9bd3684376e69f429bd484c8291540b0.bindPopup(popup_284cfb3a9b65937fa76fed195c8cc81b)
+        ;
+
+        
+    
+    
+            var circle_marker_26fcc3d221c66df912dd12918d6d507b = L.circleMarker(
+                [6.65, 2.14],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_8a765952c3998f90d785de65e921b2ca = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e0e85726a39b99419af3da3c9d5ab96b = $(`<div id="html_e0e85726a39b99419af3da3c9d5ab96b" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Allada</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.6°C</td></tr></table></div></div>`)[0];
+                popup_8a765952c3998f90d785de65e921b2ca.setContent(html_e0e85726a39b99419af3da3c9d5ab96b);
+            
+        
+
+        circle_marker_26fcc3d221c66df912dd12918d6d507b.bindPopup(popup_8a765952c3998f90d785de65e921b2ca)
+        ;
+
+        
+    
+    
+            var circle_marker_ed7ff1c8dfec3147459ff91f6b9aaeac = L.circleMarker(
+                [6.43, 1.9],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_d2a7b129a44d72d0d6fb14bdbe18a3fe = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_413fb1fe1b2bb841e86095a678535647 = $(`<div id="html_413fb1fe1b2bb841e86095a678535647" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Kpomassè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.9°C</td></tr></table></div></div>`)[0];
+                popup_d2a7b129a44d72d0d6fb14bdbe18a3fe.setContent(html_413fb1fe1b2bb841e86095a678535647);
+            
+        
+
+        circle_marker_ed7ff1c8dfec3147459ff91f6b9aaeac.bindPopup(popup_d2a7b129a44d72d0d6fb14bdbe18a3fe)
+        ;
+
+        
+    
+    
+            var circle_marker_5b9f997e35f25cb88009117123ae9e81 = L.circleMarker(
+                [6.36, 2.08],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_59b26b445f8f6a7819f5029c37c7c932 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_bd735bfdfb0ae7c0cd7aabaa501334b4 = $(`<div id="html_bd735bfdfb0ae7c0cd7aabaa501334b4" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Ouidah</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.9°C</td></tr></table></div></div>`)[0];
+                popup_59b26b445f8f6a7819f5029c37c7c932.setContent(html_bd735bfdfb0ae7c0cd7aabaa501334b4);
+            
+        
+
+        circle_marker_5b9f997e35f25cb88009117123ae9e81.bindPopup(popup_59b26b445f8f6a7819f5029c37c7c932)
+        ;
+
+        
+    
+    
+            var circle_marker_ad820619eab04e0a35b63349e92550c2 = L.circleMarker(
+                [6.47, 2.41],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_8e529aa977d1607275107ec19605e1f5 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4a00eca38866dd2b7590071431f2a19a = $(`<div id="html_4a00eca38866dd2b7590071431f2a19a" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Sô-Ava</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.9°C</td></tr></table></div></div>`)[0];
+                popup_8e529aa977d1607275107ec19605e1f5.setContent(html_4a00eca38866dd2b7590071431f2a19a);
+            
+        
+
+        circle_marker_ad820619eab04e0a35b63349e92550c2.bindPopup(popup_8e529aa977d1607275107ec19605e1f5)
+        ;
+
+        
+    
+    
+            var circle_marker_9a9a0b7028498c20a25fd4bf1120caa8 = L.circleMarker(
+                [6.84, 2.08],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_a143320e5f1140779650dcbf31f3b61e = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e3c0d34987d71ca4e4654c0e613b6cc6 = $(`<div id="html_e3c0d34987d71ca4e4654c0e613b6cc6" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Toffo</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.1°C</td></tr></table></div></div>`)[0];
+                popup_a143320e5f1140779650dcbf31f3b61e.setContent(html_e3c0d34987d71ca4e4654c0e613b6cc6);
+            
+        
+
+        circle_marker_9a9a0b7028498c20a25fd4bf1120caa8.bindPopup(popup_a143320e5f1140779650dcbf31f3b61e)
+        ;
+
+        
+    
+    
+            var circle_marker_4f77733b2010f39df2746951c1c92994 = L.circleMarker(
+                [6.5, 2.12],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_3a02e6941877a0735b37dd9b95a9b9b0 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_669a152e7eb931306ccb6ea67af79b10 = $(`<div id="html_669a152e7eb931306ccb6ea67af79b10" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Tori-Bossito</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr></table></div></div>`)[0];
+                popup_3a02e6941877a0735b37dd9b95a9b9b0.setContent(html_669a152e7eb931306ccb6ea67af79b10);
+            
+        
+
+        circle_marker_4f77733b2010f39df2746951c1c92994.bindPopup(popup_3a02e6941877a0735b37dd9b95a9b9b0)
+        ;
+
+        
+    
+    
+            var circle_marker_65740d53c846614814613eaa4b52f393 = L.circleMarker(
+                [6.63, 2.3],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_7235bb67f83a9eff23f894398b7c7557 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d1ea17c9062a1208f99be20ade5d430f = $(`<div id="html_d1ea17c9062a1208f99be20ade5d430f" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Zè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr></table></div></div>`)[0];
+                popup_7235bb67f83a9eff23f894398b7c7557.setContent(html_d1ea17c9062a1208f99be20ade5d430f);
+            
+        
+
+        circle_marker_65740d53c846614814613eaa4b52f393.bindPopup(popup_7235bb67f83a9eff23f894398b7c7557)
+        ;
+
+        
+    
+    
+            var circle_marker_0b3b9b796ae6829e7d9c05b81364f613 = L.circleMarker(
+                [10.22, 2.66],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_12b958e8bd696e0743441a493e6e143b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_01a89b9761e1f185d669bb3160b75695 = $(`<div id="html_01a89b9761e1f185d669bb3160b75695" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Bembéréké</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr></table></div></div>`)[0];
+                popup_12b958e8bd696e0743441a493e6e143b.setContent(html_01a89b9761e1f185d669bb3160b75695);
+            
+        
+
+        circle_marker_0b3b9b796ae6829e7d9c05b81364f613.bindPopup(popup_12b958e8bd696e0743441a493e6e143b)
+        ;
+
+        
+    
+    
+            var circle_marker_668bd253ef3468453ab0dacaeb17a913 = L.circleMarker(
+                [10.29, 3.37],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_129f40d629820fd2c727fa56b0f91314 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_dee222c76770fc0b9440ad1aa0a3e47c = $(`<div id="html_dee222c76770fc0b9440ad1aa0a3e47c" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Kalalé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr></table></div></div>`)[0];
+                popup_129f40d629820fd2c727fa56b0f91314.setContent(html_dee222c76770fc0b9440ad1aa0a3e47c);
+            
+        
+
+        circle_marker_668bd253ef3468453ab0dacaeb17a913.bindPopup(popup_129f40d629820fd2c727fa56b0f91314)
+        ;
+
+        
+    
+    
+            var circle_marker_9ea3e3595d8a92f3e8eaac333f00a1c2 = L.circleMarker(
+                [9.86, 2.71],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_4d78efc69e379e63198b631bb9587e69 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_6a5e5806e3b06d47070b5a698b144f8c = $(`<div id="html_6a5e5806e3b06d47070b5a698b144f8c" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>N'Dali</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.4°C</td></tr></table></div></div>`)[0];
+                popup_4d78efc69e379e63198b631bb9587e69.setContent(html_6a5e5806e3b06d47070b5a698b144f8c);
+            
+        
+
+        circle_marker_9ea3e3595d8a92f3e8eaac333f00a1c2.bindPopup(popup_4d78efc69e379e63198b631bb9587e69)
+        ;
+
+        
+    
+    
+            var circle_marker_954b0bba9e18ffe845a4ff919d1d0fe4 = L.circleMarker(
+                [9.93, 3.2],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_2d9dbd9c002eafbe8948fe209b06c592 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_8c1162a9e617ef71592b2ca823a186b2 = $(`<div id="html_8c1162a9e617ef71592b2ca823a186b2" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Nikki</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.9°C</td></tr></table></div></div>`)[0];
+                popup_2d9dbd9c002eafbe8948fe209b06c592.setContent(html_8c1162a9e617ef71592b2ca823a186b2);
+            
+        
+
+        circle_marker_954b0bba9e18ffe845a4ff919d1d0fe4.bindPopup(popup_2d9dbd9c002eafbe8948fe209b06c592)
+        ;
+
+        
+    
+    
+            var circle_marker_d66bcb0c62d58194c83a087680adee0b = L.circleMarker(
+                [9.33, 2.63],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_fb8a2cd43e98b9058527b45fc87b94e0 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b1cc5170ccffe04beeb20deeded96f4b = $(`<div id="html_b1cc5170ccffe04beeb20deeded96f4b" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Parakou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr></table></div></div>`)[0];
+                popup_fb8a2cd43e98b9058527b45fc87b94e0.setContent(html_b1cc5170ccffe04beeb20deeded96f4b);
+            
+        
+
+        circle_marker_d66bcb0c62d58194c83a087680adee0b.bindPopup(popup_fb8a2cd43e98b9058527b45fc87b94e0)
+        ;
+
+        
+    
+    
+            var circle_marker_92030aec7e5ab536169b923a82537143 = L.circleMarker(
+                [9.61, 3.08],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_cb0e90b6669b196a3846c919a1ec0cc3 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_84c90725f82791475cfa988b5f8f7190 = $(`<div id="html_84c90725f82791475cfa988b5f8f7190" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Pèrèrè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr></table></div></div>`)[0];
+                popup_cb0e90b6669b196a3846c919a1ec0cc3.setContent(html_84c90725f82791475cfa988b5f8f7190);
+            
+        
+
+        circle_marker_92030aec7e5ab536169b923a82537143.bindPopup(popup_cb0e90b6669b196a3846c919a1ec0cc3)
+        ;
+
+        
+    
+    
+            var circle_marker_5b889ef328e966dfb16aa9fbce741373 = L.circleMarker(
+                [10.27, 2.38],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_4050bbe021f712eecb9f58abfeb5247c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_db8252a3463398b5830e997d8ec0c503 = $(`<div id="html_db8252a3463398b5830e997d8ec0c503" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Sinendé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr></table></div></div>`)[0];
+                popup_4050bbe021f712eecb9f58abfeb5247c.setContent(html_db8252a3463398b5830e997d8ec0c503);
+            
+        
+
+        circle_marker_5b889ef328e966dfb16aa9fbce741373.bindPopup(popup_4050bbe021f712eecb9f58abfeb5247c)
+        ;
+
+        
+    
+    
+            var circle_marker_2abe0bec6b1cc436e1ae618e7f87d02c = L.circleMarker(
+                [8.88, 2.59],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_7296639facd5489662263ae00cd6077a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_a4d50598d2de59b831403f84302d1c85 = $(`<div id="html_a4d50598d2de59b831403f84302d1c85" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Tchaourou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr></table></div></div>`)[0];
+                popup_7296639facd5489662263ae00cd6077a.setContent(html_a4d50598d2de59b831403f84302d1c85);
+            
+        
+
+        circle_marker_2abe0bec6b1cc436e1ae618e7f87d02c.bindPopup(popup_7296639facd5489662263ae00cd6077a)
+        ;
+
+        
+    
+    
+            var circle_marker_52c27a208cd85ab5cb71112530769ccc = L.circleMarker(
+                [8.41, 1.88],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_0570637710a22c2761dbb16599a14c82 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_96d6c5fe7c7e90c5b81bffb454f63652 = $(`<div id="html_96d6c5fe7c7e90c5b81bffb454f63652" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Bantè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.6°C</td></tr></table></div></div>`)[0];
+                popup_0570637710a22c2761dbb16599a14c82.setContent(html_96d6c5fe7c7e90c5b81bffb454f63652);
+            
+        
+
+        circle_marker_52c27a208cd85ab5cb71112530769ccc.bindPopup(popup_0570637710a22c2761dbb16599a14c82)
+        ;
+
+        
+    
+    
+            var circle_marker_db3ebc9458632c5dc2fc2eaab5fb01aa = L.circleMarker(
+                [7.74, 2.18],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_7efaa1d62b1080c94ea9b199ccdffcfb = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_1bdc798e5c0e16a55fcb9a4026dca244 = $(`<div id="html_1bdc798e5c0e16a55fcb9a4026dca244" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Dassa-Zoumé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr></table></div></div>`)[0];
+                popup_7efaa1d62b1080c94ea9b199ccdffcfb.setContent(html_1bdc798e5c0e16a55fcb9a4026dca244);
+            
+        
+
+        circle_marker_db3ebc9458632c5dc2fc2eaab5fb01aa.bindPopup(popup_7efaa1d62b1080c94ea9b199ccdffcfb)
+        ;
+
+        
+    
+    
+            var circle_marker_642273fb56ea75e31d67b125f5632089 = L.circleMarker(
+                [7.97, 2.23],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_016a563bf1f180b32b1ea6a285f57dae = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5cc9bb9e1a565eb533e339ce662dd349 = $(`<div id="html_5cc9bb9e1a565eb533e339ce662dd349" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Glazoué</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.6°C</td></tr></table></div></div>`)[0];
+                popup_016a563bf1f180b32b1ea6a285f57dae.setContent(html_5cc9bb9e1a565eb533e339ce662dd349);
+            
+        
+
+        circle_marker_642273fb56ea75e31d67b125f5632089.bindPopup(popup_016a563bf1f180b32b1ea6a285f57dae)
+        ;
+
+        
+    
+    
+            var circle_marker_58d70034aef3bfcac0e3a72d211ae5ba = L.circleMarker(
+                [8.48, 2.43],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_5c8b1700b2f7c951e729e3cbceb1937a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_85f6e985477d19fe375dae323c295fda = $(`<div id="html_85f6e985477d19fe375dae323c295fda" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Ouèssè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>40.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr></table></div></div>`)[0];
+                popup_5c8b1700b2f7c951e729e3cbceb1937a.setContent(html_85f6e985477d19fe375dae323c295fda);
+            
+        
+
+        circle_marker_58d70034aef3bfcac0e3a72d211ae5ba.bindPopup(popup_5c8b1700b2f7c951e729e3cbceb1937a)
+        ;
+
+        
+    
+    
+            var circle_marker_f782ced11a3966ec26a9b6cbdc255931 = L.circleMarker(
+                [7.92, 1.97],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_d971651a97c224824678039f28864c0c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4235d0bf102c27160469aeb1ed1f7a12 = $(`<div id="html_4235d0bf102c27160469aeb1ed1f7a12" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Savalou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr></table></div></div>`)[0];
+                popup_d971651a97c224824678039f28864c0c.setContent(html_4235d0bf102c27160469aeb1ed1f7a12);
+            
+        
+
+        circle_marker_f782ced11a3966ec26a9b6cbdc255931.bindPopup(popup_d971651a97c224824678039f28864c0c)
+        ;
+
+        
+    
+    
+            var circle_marker_351850551c03b70457b17ac34560031b = L.circleMarker(
+                [8.03, 2.48],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_036334d6273b604f0a06e384d0666d9b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_bcd75282f37c5d580052564a168c1c05 = $(`<div id="html_bcd75282f37c5d580052564a168c1c05" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Savè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr></table></div></div>`)[0];
+                popup_036334d6273b604f0a06e384d0666d9b.setContent(html_bcd75282f37c5d580052564a168c1c05);
+            
+        
+
+        circle_marker_351850551c03b70457b17ac34560031b.bindPopup(popup_036334d6273b604f0a06e384d0666d9b)
+        ;
+
+        
+    
+    
+            var circle_marker_704eec49d586f1b4c6f7bde8c48d7a9a = L.circleMarker(
+                [6.93, 1.68],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_97ccee668fc78aa63b5537270d962405 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_8f64c17ba7157b98f6049cc9281a9610 = $(`<div id="html_8f64c17ba7157b98f6049cc9281a9610" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Aplahoué</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr></table></div></div>`)[0];
+                popup_97ccee668fc78aa63b5537270d962405.setContent(html_8f64c17ba7157b98f6049cc9281a9610);
+            
+        
+
+        circle_marker_704eec49d586f1b4c6f7bde8c48d7a9a.bindPopup(popup_97ccee668fc78aa63b5537270d962405)
+        ;
+
+        
+    
+    
+            var circle_marker_bd6ae7eb6b72eb0a43ee6d1fba91397f = L.circleMarker(
+                [6.9, 1.72],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_3623a166f5ef080d9e9ca009bfbcda72 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_3d9dd9622f48f2e36233d7bbf3d5ca31 = $(`<div id="html_3d9dd9622f48f2e36233d7bbf3d5ca31" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Djakotomey</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr></table></div></div>`)[0];
+                popup_3623a166f5ef080d9e9ca009bfbcda72.setContent(html_3d9dd9622f48f2e36233d7bbf3d5ca31);
+            
+        
+
+        circle_marker_bd6ae7eb6b72eb0a43ee6d1fba91397f.bindPopup(popup_3623a166f5ef080d9e9ca009bfbcda72)
+        ;
+
+        
+    
+    
+            var circle_marker_ba77f056725b8ed0b4dd30657ca24a17 = L.circleMarker(
+                [6.8, 1.77],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_d63ae88b357c4a47963177d2c3aa2b4c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_1158c331f9ed76cec28cd9f55c1f71f4 = $(`<div id="html_1158c331f9ed76cec28cd9f55c1f71f4" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Dogbo</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.1°C</td></tr></table></div></div>`)[0];
+                popup_d63ae88b357c4a47963177d2c3aa2b4c.setContent(html_1158c331f9ed76cec28cd9f55c1f71f4);
+            
+        
+
+        circle_marker_ba77f056725b8ed0b4dd30657ca24a17.bindPopup(popup_d63ae88b357c4a47963177d2c3aa2b4c)
+        ;
+
+        
+    
+    
+            var circle_marker_594da2b409ce26c254a5f82011ed5f09 = L.circleMarker(
+                [7.03, 1.83],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_b01db090c06b0254adc3120992875d55 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_dbdacf2622e65dbd2cfa54e40a879706 = $(`<div id="html_dbdacf2622e65dbd2cfa54e40a879706" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Klouékanmè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.6°C</td></tr></table></div></div>`)[0];
+                popup_b01db090c06b0254adc3120992875d55.setContent(html_dbdacf2622e65dbd2cfa54e40a879706);
+            
+        
+
+        circle_marker_594da2b409ce26c254a5f82011ed5f09.bindPopup(popup_b01db090c06b0254adc3120992875d55)
+        ;
+
+        
+    
+    
+            var circle_marker_b1e42e77e438f0d558749b764d0e8760 = L.circleMarker(
+                [6.91, 1.88],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_2775b7e20a147f04f410e2e8c693370a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5fafdfc7b05a86a791b5631cea36b941 = $(`<div id="html_5fafdfc7b05a86a791b5631cea36b941" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Lalo</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.5°C</td></tr></table></div></div>`)[0];
+                popup_2775b7e20a147f04f410e2e8c693370a.setContent(html_5fafdfc7b05a86a791b5631cea36b941);
+            
+        
+
+        circle_marker_b1e42e77e438f0d558749b764d0e8760.bindPopup(popup_2775b7e20a147f04f410e2e8c693370a)
+        ;
+
+        
+    
+    
+            var circle_marker_6d1f0bf124698cc4e7004f79e7f48227 = L.circleMarker(
+                [6.94, 1.78],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_48b0157123a88e0f5f76b839f92116ff = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_a80c0a7f9dd2c1a2e5f20cd85eea4243 = $(`<div id="html_a80c0a7f9dd2c1a2e5f20cd85eea4243" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Toviklin</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr></table></div></div>`)[0];
+                popup_48b0157123a88e0f5f76b839f92116ff.setContent(html_a80c0a7f9dd2c1a2e5f20cd85eea4243);
+            
+        
+
+        circle_marker_6d1f0bf124698cc4e7004f79e7f48227.bindPopup(popup_48b0157123a88e0f5f76b839f92116ff)
+        ;
+
+        
+    
+    
+            var circle_marker_fdcf86fcaa807af50f952c6dd68b090d = L.circleMarker(
+                [9.0, 1.66],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_b1ef15db28d3421cf11e548d95416616 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_650b3eb0b3d6ae4dd0904295e09128b9 = $(`<div id="html_650b3eb0b3d6ae4dd0904295e09128b9" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Bassila</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.1°C</td></tr></table></div></div>`)[0];
+                popup_b1ef15db28d3421cf11e548d95416616.setContent(html_650b3eb0b3d6ae4dd0904295e09128b9);
+            
+        
+
+        circle_marker_fdcf86fcaa807af50f952c6dd68b090d.bindPopup(popup_b1ef15db28d3421cf11e548d95416616)
+        ;
+
+        
+    
+    
+            var circle_marker_65b1f86df83788944569a3135e61ff0c = L.circleMarker(
+                [9.83, 1.54],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_1615616f1cf4f7b639f710c58c85d00f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4b6f1d3792841d4c30225b955335a61a = $(`<div id="html_4b6f1d3792841d4c30225b955335a61a" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Copargo</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr></table></div></div>`)[0];
+                popup_1615616f1cf4f7b639f710c58c85d00f.setContent(html_4b6f1d3792841d4c30225b955335a61a);
+            
+        
+
+        circle_marker_65b1f86df83788944569a3135e61ff0c.bindPopup(popup_1615616f1cf4f7b639f710c58c85d00f)
+        ;
+
+        
+    
+    
+            var circle_marker_c85a1071be11d8bb567e5215f2805ad6 = L.circleMarker(
+                [9.7, 1.65],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_53fc760257554ebd8acd714a5c4ba161 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f622405c18d603031803f3f559dc7c74 = $(`<div id="html_f622405c18d603031803f3f559dc7c74" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Djougou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr></table></div></div>`)[0];
+                popup_53fc760257554ebd8acd714a5c4ba161.setContent(html_f622405c18d603031803f3f559dc7c74);
+            
+        
+
+        circle_marker_c85a1071be11d8bb567e5215f2805ad6.bindPopup(popup_53fc760257554ebd8acd714a5c4ba161)
+        ;
+
+        
+    
+    
+            var circle_marker_db4256963234f17cd190592cf5b0cad0 = L.circleMarker(
+                [9.65, 1.38],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_360228db7f674a0bca1f25cddb096bb9 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4c5dbf421c42eb3dbc3d7e2411f5686c = $(`<div id="html_4c5dbf421c42eb3dbc3d7e2411f5686c" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Ouaké</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr></table></div></div>`)[0];
+                popup_360228db7f674a0bca1f25cddb096bb9.setContent(html_4c5dbf421c42eb3dbc3d7e2411f5686c);
+            
+        
+
+        circle_marker_db4256963234f17cd190592cf5b0cad0.bindPopup(popup_360228db7f674a0bca1f25cddb096bb9)
+        ;
+
+        
+    
+    
+            var circle_marker_430c7a31f1c2e9a952d8213ebe570a10 = L.circleMarker(
+                [6.36, 2.42],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_d794ea0c3fa0788da83baa9e39285f96 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7ee688a109e6db5510efb042b64e3a0a = $(`<div id="html_7ee688a109e6db5510efb042b64e3a0a" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Cotonou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.9°C</td></tr></table></div></div>`)[0];
+                popup_d794ea0c3fa0788da83baa9e39285f96.setContent(html_7ee688a109e6db5510efb042b64e3a0a);
+            
+        
+
+        circle_marker_430c7a31f1c2e9a952d8213ebe570a10.bindPopup(popup_d794ea0c3fa0788da83baa9e39285f96)
+        ;
+
+        
+    
+    
+            var circle_marker_0c30ca062d487600177ab425a3d19037 = L.circleMarker(
+                [6.57, 1.67],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_b06454a5826bafacb67b5a97955c667a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_cf1727b65c0459af0c70396c8859de3e = $(`<div id="html_cf1727b65c0459af0c70396c8859de3e" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Athiémé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.8°C</td></tr></table></div></div>`)[0];
+                popup_b06454a5826bafacb67b5a97955c667a.setContent(html_cf1727b65c0459af0c70396c8859de3e);
+            
+        
+
+        circle_marker_0c30ca062d487600177ab425a3d19037.bindPopup(popup_b06454a5826bafacb67b5a97955c667a)
+        ;
+
+        
+    
+    
+            var circle_marker_448a0941478e8e0153c5b70c93e3af1f = L.circleMarker(
+                [6.57, 1.94],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_97ba75e7cf471d948713e5cb0bef2b24 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e6cfe155a951f55bf8472fe3446aaab2 = $(`<div id="html_e6cfe155a951f55bf8472fe3446aaab2" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Bopa</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr></table></div></div>`)[0];
+                popup_97ba75e7cf471d948713e5cb0bef2b24.setContent(html_e6cfe155a951f55bf8472fe3446aaab2);
+            
+        
+
+        circle_marker_448a0941478e8e0153c5b70c93e3af1f.bindPopup(popup_97ba75e7cf471d948713e5cb0bef2b24)
+        ;
+
+        
+    
+    
+            var circle_marker_a501fbc2efc5c9735395bb0cd6cc09d0 = L.circleMarker(
+                [6.4, 1.88],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_b721301a425033ac031d2d5328e6f46f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f7222a30f3e9399133244678e5755402 = $(`<div id="html_f7222a30f3e9399133244678e5755402" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Comè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.9°C</td></tr></table></div></div>`)[0];
+                popup_b721301a425033ac031d2d5328e6f46f.setContent(html_f7222a30f3e9399133244678e5755402);
+            
+        
+
+        circle_marker_a501fbc2efc5c9735395bb0cd6cc09d0.bindPopup(popup_b721301a425033ac031d2d5328e6f46f)
+        ;
+
+        
+    
+    
+            var circle_marker_9652919947cd75c6cef3e89f23bf7cf8 = L.circleMarker(
+                [6.28, 1.82],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_0bab8c0b236192ed8958f28aea733d00 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_678f0a2b9cff2cf6ee7f9023fb711c94 = $(`<div id="html_678f0a2b9cff2cf6ee7f9023fb711c94" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Grand-Popo</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.8°C</td></tr></table></div></div>`)[0];
+                popup_0bab8c0b236192ed8958f28aea733d00.setContent(html_678f0a2b9cff2cf6ee7f9023fb711c94);
+            
+        
+
+        circle_marker_9652919947cd75c6cef3e89f23bf7cf8.bindPopup(popup_0bab8c0b236192ed8958f28aea733d00)
+        ;
+
+        
+    
+    
+            var circle_marker_a33f17fddbd49782512a748ba23ecbc8 = L.circleMarker(
+                [6.45, 1.8],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_470c72e3790e4c61c0490e0a77acc5d3 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7cb5ce8d1fe56f6ad7efde8024eef7de = $(`<div id="html_7cb5ce8d1fe56f6ad7efde8024eef7de" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Houéyogbé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr></table></div></div>`)[0];
+                popup_470c72e3790e4c61c0490e0a77acc5d3.setContent(html_7cb5ce8d1fe56f6ad7efde8024eef7de);
+            
+        
+
+        circle_marker_a33f17fddbd49782512a748ba23ecbc8.bindPopup(popup_470c72e3790e4c61c0490e0a77acc5d3)
+        ;
+
+        
+    
+    
+            var circle_marker_121faba574e9169734f17e2468a577f2 = L.circleMarker(
+                [6.63, 1.71],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_aa3cf1a691ef164999902b60c8ea8f0d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d131352616a25605bf3df5f0b2abd69b = $(`<div id="html_d131352616a25605bf3df5f0b2abd69b" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Lokossa</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.3°C</td></tr></table></div></div>`)[0];
+                popup_aa3cf1a691ef164999902b60c8ea8f0d.setContent(html_d131352616a25605bf3df5f0b2abd69b);
+            
+        
+
+        circle_marker_121faba574e9169734f17e2468a577f2.bindPopup(popup_aa3cf1a691ef164999902b60c8ea8f0d)
+        ;
+
+        
+    
+    
+            var circle_marker_74fc4a2730b0e111fa326d19a7cc4627 = L.circleMarker(
+                [6.53, 2.66],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_46e76e669f1e479594037ccdbc203df3 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7d9cce8e308039862c9b8e4246a9ef4b = $(`<div id="html_7d9cce8e308039862c9b8e4246a9ef4b" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Adjarra</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.9°C</td></tr></table></div></div>`)[0];
+                popup_46e76e669f1e479594037ccdbc203df3.setContent(html_7d9cce8e308039862c9b8e4246a9ef4b);
+            
+        
+
+        circle_marker_74fc4a2730b0e111fa326d19a7cc4627.bindPopup(popup_46e76e669f1e479594037ccdbc203df3)
+        ;
+
+        
+    
+    
+            var circle_marker_372cd4b4b0e165972be96c96b74b1c28 = L.circleMarker(
+                [6.7, 2.49],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_92a79960eb8e59f9aae99ca53906d3fd = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_ce8c4b34b6595c135d8f13010731c78a = $(`<div id="html_ce8c4b34b6595c135d8f13010731c78a" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Adjohoun</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.2°C</td></tr></table></div></div>`)[0];
+                popup_92a79960eb8e59f9aae99ca53906d3fd.setContent(html_ce8c4b34b6595c135d8f13010731c78a);
+            
+        
+
+        circle_marker_372cd4b4b0e165972be96c96b74b1c28.bindPopup(popup_92a79960eb8e59f9aae99ca53906d3fd)
+        ;
+
+        
+    
+    
+            var circle_marker_956432f3324e733f802e34ebc9db551b = L.circleMarker(
+                [6.46, 2.53],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_4fcb11f58b7e7eb1f99c9eea1dcb1ba2 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_301141757f8e733ef883094728a79299 = $(`<div id="html_301141757f8e733ef883094728a79299" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Aguégués</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.1°C</td></tr></table></div></div>`)[0];
+                popup_4fcb11f58b7e7eb1f99c9eea1dcb1ba2.setContent(html_301141757f8e733ef883094728a79299);
+            
+        
+
+        circle_marker_956432f3324e733f802e34ebc9db551b.bindPopup(popup_4fcb11f58b7e7eb1f99c9eea1dcb1ba2)
+        ;
+
+        
+    
+    
+            var circle_marker_7b82dac19c451b09054bd59637754d96 = L.circleMarker(
+                [6.55, 2.58],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_0989e90fb47c5fbc5f152b44503ad4a1 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_31652a58390025ccd92a5173aa31b3bc = $(`<div id="html_31652a58390025ccd92a5173aa31b3bc" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Akpro-Missérété</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.4°C</td></tr></table></div></div>`)[0];
+                popup_0989e90fb47c5fbc5f152b44503ad4a1.setContent(html_31652a58390025ccd92a5173aa31b3bc);
+            
+        
+
+        circle_marker_7b82dac19c451b09054bd59637754d96.bindPopup(popup_0989e90fb47c5fbc5f152b44503ad4a1)
+        ;
+
+        
+    
+    
+            var circle_marker_fbfdfdb380b7cd7627f951bc6c0d8f19 = L.circleMarker(
+                [6.55, 2.66],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_f8fbfcd0abb62d0d1ec2328ff3e43928 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_231197777d55cb70d6d1f4ea1678ac18 = $(`<div id="html_231197777d55cb70d6d1f4ea1678ac18" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Avrankou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.3°C</td></tr></table></div></div>`)[0];
+                popup_f8fbfcd0abb62d0d1ec2328ff3e43928.setContent(html_231197777d55cb70d6d1f4ea1678ac18);
+            
+        
+
+        circle_marker_fbfdfdb380b7cd7627f951bc6c0d8f19.bindPopup(popup_f8fbfcd0abb62d0d1ec2328ff3e43928)
+        ;
+
+        
+    
+    
+            var circle_marker_c3c40195baf3518d529c96caf7199ecb = L.circleMarker(
+                [6.89, 2.54],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_e2f35f74cab3e569c3c7ede875abc275 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f7d9dc91607a94a983f7372de033e539 = $(`<div id="html_f7d9dc91607a94a983f7372de033e539" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Bonou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr></table></div></div>`)[0];
+                popup_e2f35f74cab3e569c3c7ede875abc275.setContent(html_f7d9dc91607a94a983f7372de033e539);
+            
+        
+
+        circle_marker_c3c40195baf3518d529c96caf7199ecb.bindPopup(popup_e2f35f74cab3e569c3c7ede875abc275)
+        ;
+
+        
+    
+    
+            var circle_marker_49abb113b7b73b128c4180af28f8b8cf = L.circleMarker(
+                [6.58, 2.55],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_0a7ba3157d242fc392d48fafab375751 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_acfe44252b83d024f2350fb4d27062ba = $(`<div id="html_acfe44252b83d024f2350fb4d27062ba" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Dangbo</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.4°C</td></tr></table></div></div>`)[0];
+                popup_0a7ba3157d242fc392d48fafab375751.setContent(html_acfe44252b83d024f2350fb4d27062ba);
+            
+        
+
+        circle_marker_49abb113b7b73b128c4180af28f8b8cf.bindPopup(popup_0a7ba3157d242fc392d48fafab375751)
+        ;
+
+        
+    
+    
+            var circle_marker_c385e30b932b75eea439250a51482255 = L.circleMarker(
+                [6.49, 2.62],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_b1d62c84814bd486c7f5d3c6c839a214 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d8b749a10d007febde82ad04c94ec775 = $(`<div id="html_d8b749a10d007febde82ad04c94ec775" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Porto-Novo</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.9°C</td></tr></table></div></div>`)[0];
+                popup_b1d62c84814bd486c7f5d3c6c839a214.setContent(html_d8b749a10d007febde82ad04c94ec775);
+            
+        
+
+        circle_marker_c385e30b932b75eea439250a51482255.bindPopup(popup_b1d62c84814bd486c7f5d3c6c839a214)
+        ;
+
+        
+    
+    
+            var circle_marker_c1d7c357f65ed4c6198c381bf788ff94 = L.circleMarker(
+                [6.37, 2.61],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_08bf440908a1c6b1cdf94dadafd451b6 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_9a8efe1ee69fac7b001a994fdab100a9 = $(`<div id="html_9a8efe1ee69fac7b001a994fdab100a9" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Sèmè-Kpodji</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>31.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>30.5°C</td></tr></table></div></div>`)[0];
+                popup_08bf440908a1c6b1cdf94dadafd451b6.setContent(html_9a8efe1ee69fac7b001a994fdab100a9);
+            
+        
+
+        circle_marker_c1d7c357f65ed4c6198c381bf788ff94.bindPopup(popup_08bf440908a1c6b1cdf94dadafd451b6)
+        ;
+
+        
+    
+    
+            var circle_marker_a89befa0cfd6e3e3104ff70302d276e8 = L.circleMarker(
+                [6.99, 2.5],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_7814a639537b42dfea947f78e17b3f9c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_9e43e1e71213eb7183c8d01464b6f45d = $(`<div id="html_9e43e1e71213eb7183c8d01464b6f45d" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Adja-Ouèrè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.4°C</td></tr></table></div></div>`)[0];
+                popup_7814a639537b42dfea947f78e17b3f9c.setContent(html_9e43e1e71213eb7183c8d01464b6f45d);
+            
+        
+
+        circle_marker_a89befa0cfd6e3e3104ff70302d276e8.bindPopup(popup_7814a639537b42dfea947f78e17b3f9c)
+        ;
+
+        
+    
+    
+            var circle_marker_c95a3015fed078cca94eab2a6f38382e = L.circleMarker(
+                [6.64, 2.65],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_22dce883c12616ed1b62fc3d4914ff6c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_53738ab34e9cf8e316ce8a9e225cf2e2 = $(`<div id="html_53738ab34e9cf8e316ce8a9e225cf2e2" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Ifangni</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.8°C</td></tr></table></div></div>`)[0];
+                popup_22dce883c12616ed1b62fc3d4914ff6c.setContent(html_53738ab34e9cf8e316ce8a9e225cf2e2);
+            
+        
+
+        circle_marker_c95a3015fed078cca94eab2a6f38382e.bindPopup(popup_22dce883c12616ed1b62fc3d4914ff6c)
+        ;
+
+        
+    
+    
+            var circle_marker_596792a3feb6bbdc2597411b239ad64d = L.circleMarker(
+                [7.35, 2.59],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_d3d499b73d0903453b31ae9a69328f8b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_71baafc6c1631bdc3e5605d25fe5d551 = $(`<div id="html_71baafc6c1631bdc3e5605d25fe5d551" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Kétou</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr></table></div></div>`)[0];
+                popup_d3d499b73d0903453b31ae9a69328f8b.setContent(html_71baafc6c1631bdc3e5605d25fe5d551);
+            
+        
+
+        circle_marker_596792a3feb6bbdc2597411b239ad64d.bindPopup(popup_d3d499b73d0903453b31ae9a69328f8b)
+        ;
+
+        
+    
+    
+            var circle_marker_87fbcaa455b08a1ed6bc62d73e07f583 = L.circleMarker(
+                [6.97, 2.66],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_dbb44c5a92b0b91037d59bc40738f2be = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7507ef1152b077810d220bb9aca54e66 = $(`<div id="html_7507ef1152b077810d220bb9aca54e66" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Pobé</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr></table></div></div>`)[0];
+                popup_dbb44c5a92b0b91037d59bc40738f2be.setContent(html_7507ef1152b077810d220bb9aca54e66);
+            
+        
+
+        circle_marker_87fbcaa455b08a1ed6bc62d73e07f583.bindPopup(popup_dbb44c5a92b0b91037d59bc40738f2be)
+        ;
+
+        
+    
+    
+            var circle_marker_0af6a136bc16a1f60e34906b03c4abf8 = L.circleMarker(
+                [6.72, 2.65],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_f03d0a97f4206fe327f1f6d25a5cd9d6 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4f356b70e0cfc5b12b3bc1a0ee5b5967 = $(`<div id="html_4f356b70e0cfc5b12b3bc1a0ee5b5967" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Sakété</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.4°C</td></tr></table></div></div>`)[0];
+                popup_f03d0a97f4206fe327f1f6d25a5cd9d6.setContent(html_4f356b70e0cfc5b12b3bc1a0ee5b5967);
+            
+        
+
+        circle_marker_0af6a136bc16a1f60e34906b03c4abf8.bindPopup(popup_f03d0a97f4206fe327f1f6d25a5cd9d6)
+        ;
+
+        
+    
+    
+            var circle_marker_561712b8340cde8be2ac3cb534329599 = L.circleMarker(
+                [7.18, 1.98],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_7d41c82dcac120f29514ea663b31904f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_ef40a0e9fa9ee04b9530cdac1024ee38 = $(`<div id="html_ef40a0e9fa9ee04b9530cdac1024ee38" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Abomey</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr></table></div></div>`)[0];
+                popup_7d41c82dcac120f29514ea663b31904f.setContent(html_ef40a0e9fa9ee04b9530cdac1024ee38);
+            
+        
+
+        circle_marker_561712b8340cde8be2ac3cb534329599.bindPopup(popup_7d41c82dcac120f29514ea663b31904f)
+        ;
+
+        
+    
+    
+            var circle_marker_27b375ef4c9c4a46e4abd1b8c445c2ca = L.circleMarker(
+                [7.08, 2.01],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_217f29d46763944105a28083bfcb0fbc = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d4cd1e3202bf47421df649d5be3f22d0 = $(`<div id="html_d4cd1e3202bf47421df649d5be3f22d0" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Agbangnizoun</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.7°C</td></tr></table></div></div>`)[0];
+                popup_217f29d46763944105a28083bfcb0fbc.setContent(html_d4cd1e3202bf47421df649d5be3f22d0);
+            
+        
+
+        circle_marker_27b375ef4c9c4a46e4abd1b8c445c2ca.bindPopup(popup_217f29d46763944105a28083bfcb0fbc)
+        ;
+
+        
+    
+    
+            var circle_marker_1519a95a0bf0708ab394dcf14c84b2fa = L.circleMarker(
+                [7.17, 2.06],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_2bcb5156500ed5e3f6bf4110b6fe99f9 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_47b043dc6594cb748ebe98b3585362b3 = $(`<div id="html_47b043dc6594cb748ebe98b3585362b3" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Bohicon</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>32.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr></table></div></div>`)[0];
+                popup_2bcb5156500ed5e3f6bf4110b6fe99f9.setContent(html_47b043dc6594cb748ebe98b3585362b3);
+            
+        
+
+        circle_marker_1519a95a0bf0708ab394dcf14c84b2fa.bindPopup(popup_2bcb5156500ed5e3f6bf4110b6fe99f9)
+        ;
+
+        
+    
+    
+            var circle_marker_4c45a8c515678bd5d951d746f67e5be2 = L.circleMarker(
+                [7.21, 2.33],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_51a07e49958467cb99ba671f316770f7 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4b0dfdb0927e35d37fff01eb1cd3f958 = $(`<div id="html_4b0dfdb0927e35d37fff01eb1cd3f958" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Covè</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr></table></div></div>`)[0];
+                popup_51a07e49958467cb99ba671f316770f7.setContent(html_4b0dfdb0927e35d37fff01eb1cd3f958);
+            
+        
+
+        circle_marker_4c45a8c515678bd5d951d746f67e5be2.bindPopup(popup_51a07e49958467cb99ba671f316770f7)
+        ;
+
+        
+    
+    
+            var circle_marker_a29549e167e92a0319d43659cee6f0a8 = L.circleMarker(
+                [7.34, 1.93],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_83d4323317c85ed7e101c41ae040de38 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f94c26aa92a904045d3edb23a239cc77 = $(`<div id="html_f94c26aa92a904045d3edb23a239cc77" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Djidja</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr></table></div></div>`)[0];
+                popup_83d4323317c85ed7e101c41ae040de38.setContent(html_f94c26aa92a904045d3edb23a239cc77);
+            
+        
+
+        circle_marker_a29549e167e92a0319d43659cee6f0a8.bindPopup(popup_83d4323317c85ed7e101c41ae040de38)
+        ;
+
+        
+    
+    
+            var circle_marker_915ffc8818ee34f90ffeaa95ca1c46cf = L.circleMarker(
+                [7.05, 2.48],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_f63b1a9b650ff6db15f35cf7899b048c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d8d98d8f51c2ec2ede205d6704261f44 = $(`<div id="html_d8d98d8f51c2ec2ede205d6704261f44" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Ouinhi</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.3°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.0°C</td></tr></table></div></div>`)[0];
+                popup_f63b1a9b650ff6db15f35cf7899b048c.setContent(html_d8d98d8f51c2ec2ede205d6704261f44);
+            
+        
+
+        circle_marker_915ffc8818ee34f90ffeaa95ca1c46cf.bindPopup(popup_f63b1a9b650ff6db15f35cf7899b048c)
+        ;
+
+        
+    
+    
+            var circle_marker_db0a706d60acb3aa2e1b8f3288fde5d5 = L.circleMarker(
+                [7.26, 2.44],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_7bd9302bff32b2f0f67a7a4f4a92fe47 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_cbd12503a600040855a29ebf4847772b = $(`<div id="html_cbd12503a600040855a29ebf4847772b" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Zagnanado</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.1°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>39.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>38.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.9°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr></table></div></div>`)[0];
+                popup_7bd9302bff32b2f0f67a7a4f4a92fe47.setContent(html_cbd12503a600040855a29ebf4847772b);
+            
+        
+
+        circle_marker_db0a706d60acb3aa2e1b8f3288fde5d5.bindPopup(popup_7bd9302bff32b2f0f67a7a4f4a92fe47)
+        ;
+
+        
+    
+    
+            var circle_marker_2f5956f24208b12908fd4e9fe1248e1f = L.circleMarker(
+                [7.23, 2.21],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_8a3300f4a4190560ac1ae71c5740aab0 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_2ea9b197505552bd7c6f76db6b0e3da8 = $(`<div id="html_2ea9b197505552bd7c6f76db6b0e3da8" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Zakpota</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.0°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.2°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.7°C</td></tr></table></div></div>`)[0];
+                popup_8a3300f4a4190560ac1ae71c5740aab0.setContent(html_2ea9b197505552bd7c6f76db6b0e3da8);
+            
+        
+
+        circle_marker_2f5956f24208b12908fd4e9fe1248e1f.bindPopup(popup_8a3300f4a4190560ac1ae71c5740aab0)
+        ;
+
+        
+    
+    
+            var circle_marker_dd44de7a73030e5e76a361f50dff2cc7 = L.circleMarker(
+                [7.08, 2.1],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(map_4fc58a73adc28c211301b8a6b584ef1c);
+        
+    
+        var popup_aa76cf60f2a19d81426ea79f1a146bd3 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b5b1a5175478340c0ef7628bbfc21720 = $(`<div id="html_b5b1a5175478340c0ef7628bbfc21720" style="width: 100.0%; height: 100.0%;"><div style='width:160px; font-family: sans-serif;'><b style='font-size:15px;'>Zogbodomey</b><table style='width:100%; border-collapse:collapse; font-size:11px; margin-top:5px;'><tr style='background:#f0f0f0;'><th>Date</th><th>Température</th></tr><tr><td style='border:1px solid #ddd; padding:2px;'>02/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>35.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>03/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>33.4°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>04/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.8°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>05/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.6°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>06/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>37.7°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>07/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>34.5°C</td></tr><tr><td style='border:1px solid #ddd; padding:2px;'>08/03</td><td style='border:1px solid #ddd; padding:2px; font-weight:bold;'>36.8°C</td></tr></table></div></div>`)[0];
+                popup_aa76cf60f2a19d81426ea79f1a146bd3.setContent(html_b5b1a5175478340c0ef7628bbfc21720);
+            
+        
+
+        circle_marker_dd44de7a73030e5e76a361f50dff2cc7.bindPopup(popup_aa76cf60f2a19d81426ea79f1a146bd3)
+        ;
+
+        
+    
+</script>
+</html>
