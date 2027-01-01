@@ -62,6 +62,26 @@ dialog[open]{animation:pop .3s ease-out}
 </style>
 </head>
 <body>
+<section id="riocarto-auth-box" style="max-width:460px;margin:10vh auto;padding:24px;border:1px solid #cbd5e1;border-radius:14px;background:#ffffff;box-shadow:0 12px 32px rgba(11,60,93,0.12);color:#0b3c5d;font-family:Poppins,system-ui,sans-serif;">
+  <h3 style="margin:0 0 8px;">Espace client RIOcarto</h3>
+  <p id="auth-status" style="margin:0 0 14px;color:#334e68;">Connectez-vous pour commander, ou cliquez sur Visiter le site.</p>
+
+  <div id="auth-forms" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <input id="auth-email" type="email" placeholder="Adresse e-mail" style="flex:1 1 200px;padding:9px 11px;border:1px solid #bcccdc;border-radius:8px;background:#fff;color:#0b3c5d;">
+    <input id="auth-password" type="password" placeholder="Mot de passe (6+ car.)" style="flex:1 1 180px;padding:9px 11px;border:1px solid #bcccdc;border-radius:8px;background:#fff;color:#0b3c5d;">
+    <button type="button" id="btn-login" style="padding:9px 14px;border:none;border-radius:8px;background:#0b3c5d;color:#fff;cursor:pointer;">Connexion</button>
+    <button type="button" id="btn-signup" style="padding:9px 14px;border:none;border-radius:8px;background:#1d6fa5;color:#fff;cursor:pointer;">Créer un compte</button>
+  </div>
+
+  <button type="button" id="btn-logout" style="display:none;padding:9px 14px;border:1px solid #0b3c5d;border-radius:8px;background:#fff;color:#0b3c5d;cursor:pointer;">Déconnexion</button>
+  <p id="auth-message" style="margin:10px 0 0;font-size:0.92em;color:#0b3c5d;"></p>
+
+  <button type="button" id="btn-visit-guest" style="margin-top:12px;width:100%;padding:10px 14px;border:1px solid #0b3c5d;border-radius:8px;background:#eef4f8;color:#0b3c5d;cursor:pointer;font-weight:600;">
+    Visiter le site
+  </button>
+</section>
+
+<div id="riocarto-app-content" style="display:none;">
 <section id="riocarto-auth-box" style="max-width:460px;margin:12vh auto;padding:18px;border:1px solid #d5dfe8;border-radius:12px;background:#f8fbfd;font-family:inherit;">
   <h3 style="margin:0 0 8px;">Espace client RIOcarto</h3>
   <p id="auth-status" style="margin:0 0 12px;color:#334e68;">Connectez-vous pour commander, ou visitez librement le site.</p>
@@ -458,6 +478,142 @@ if('IntersectionObserver' in window){const vu=new IntersectionObserver(es=>es.fo
 
     try {
       if (orderMsg) orderMsg.textContent = "Envoi en cours...";
+      const docRef = await fb.saveOrder(payload);
+      if (orderMsg) orderMsg.textContent = Commande enregistrée (réf. ${docRef.id}).;
+      orderForm.reset();
+    } catch (err) {
+      if (orderMsg) orderMsg.textContent = Échec de l'envoi : ${err.message};
+    }
+  });
+</script>
+<script type="module">
+  const authBox = document.getElementById("riocarto-auth-box");
+  const appContent = document.getElementById("riocarto-app-content");
+  const authStatus = document.getElementById("auth-status");
+  const authForms = document.getElementById("auth-forms");
+  const authMsg = document.getElementById("auth-message");
+  const emailInput = document.getElementById("auth-email");
+  const passInput = document.getElementById("auth-password");
+  const btnLogin = document.getElementById("btn-login");
+  const btnSignup = document.getElementById("btn-signup");
+  const btnLogout = document.getElementById("btn-logout");
+  const btnVisit = document.getElementById("btn-visit-guest");
+
+  const orderForm = document.querySelector("#order-form, form[data-riocarto-order]");
+  const orderMsg = document.getElementById("order-message");
+
+  let currentUser = null;
+  let guestMode = false;
+
+  document.body.style.background = document.body.style.background || "#eef3f7";
+
+  const showApp = () => {
+    if (appContent) appContent.style.display = "block";
+    if (authBox) {
+      authBox.style.maxWidth = "680px";
+      authBox.style.margin = "24px auto";
+    }
+    if (btnVisit) btnVisit.style.display = "none";
+  };
+
+  const showGate = () => {
+    if (appContent) appContent.style.display = "none";
+    if (authBox) {
+      authBox.style.maxWidth = "460px";
+      authBox.style.margin = "10vh auto";
+    }
+    if (btnVisit) btnVisit.style.display = "block";
+  };
+
+  btnVisit?.addEventListener("click", () => {
+    guestMode = true;
+    showApp();
+  });
+
+  const waitFirebase = (timeoutMs = 8000) => new Promise((resolve, reject) => {
+    if (window.RIOcartoFirebase) return resolve(window.RIOcartoFirebase);
+    const start = Date.now();
+    const t = setInterval(() => {
+      if (window.RIOcartoFirebase) {
+        clearInterval(t);
+        resolve(window.RIOcartoFirebase);
+      } else if (Date.now() - start > timeoutMs) {
+        clearInterval(t);
+        reject(new Error("Firebase non détecté sur la page."));
+      }
+    }, 50);
+  });
+
+  let fb = null;
+  try {
+    fb = await waitFirebase();
+  } catch (err) {
+    if (authMsg) authMsg.textContent = "Mode visite disponible. Connexion indisponible pour le moment.";
+    return;
+  }
+
+  fb.onAuth((user) => {
+    currentUser = user;
+    if (user) {
+      guestMode = false;
+      authStatus.textContent = Connecté : ${user.email};
+      authForms.style.display = "none";
+      btnLogout.style.display = "inline-block";
+      showApp();
+    } else {
+      authStatus.textContent = "Connectez-vous pour commander, ou cliquez sur Visiter le site.";
+      authForms.style.display = "flex";
+      btnLogout.style.display = "none";
+      if (guestMode) showApp();
+      else showGate();
+    }
+  });
+
+  const runAuth = async (actionFn, label) => {
+    authMsg.textContent = "";
+    const email = emailInput.value.trim();
+    const pass = passInput.value;
+    if (!email || !pass) {
+      authMsg.textContent = "Renseignez l'e-mail et le mot de passe.";
+      return;
+    }
+    try {
+      await actionFn(email, pass);
+      authMsg.textContent = ${label} réussie.;
+      passInput.value = "";
+    } catch (err) {
+      authMsg.textContent = Erreur : ${err.message};
+    }
+  };
+
+  btnLogin?.addEventListener("click", () => runAuth(fb.login, "Connexion"));
+  btnSignup?.addEventListener("click", () => runAuth(fb.signup, "Inscription"));
+  btnLogout?.addEventListener("click", async () => {
+    try {
+      await fb.logout();
+      guestMode = false;
+      authMsg.textContent = "Déconnecté.";
+    } catch (err) {
+      authMsg.textContent = Erreur : ${err.message};
+    }
+  });
+
+  orderForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentUser) {
+      if (orderMsg) orderMsg.textContent = "Veuillez d'abord vous connecter.";
+      return;
+    }
+
+    const fd = new FormData(orderForm);
+    const payload = {
+      service: String(fd.get("service") || "").trim(),
+      profil: String(fd.get("profil") || "").trim(),
+      notes: String(fd.get("notes") || "").trim()
+    };
+
+    try {
+if (orderMsg) orderMsg.textContent = "Envoi en cours...";
       const docRef = await fb.saveOrder(payload);
       if (orderMsg) orderMsg.textContent = Commande enregistrée (réf. ${docRef.id}).;
       orderForm.reset();
