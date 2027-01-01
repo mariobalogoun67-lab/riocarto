@@ -77,6 +77,8 @@ dialog[open]{animation:pop .3s ease-out}
 <h2 id="interactive">Carte interactive</h2>
 <p>Touchez un point pour voir les cartes réalisées sur ce territoire.</p>
 <div id="monde"></div>
+<h3>Nos cartes interactives</h3>
+<a class="vive" href="https://mariobalogoun67-lab.github.io/Analyse-du-stress-hydrique-mondiale-10-pays-/" target="_blank" rel="noopener"><b>Stress hydrique dans 10 pays</b><span>Ouvrir la carte →</span></a><a class="vive" href="https://mariobalogoun67-lab.github.io/Analyse_CH4_F-vrier_2026/" target="_blank" rel="noopener"><b>Méthane (CH4), février 2026</b><span>Ouvrir la carte →</span></a><a class="vive" href="https://mariobalogoun67-lab.github.io/Cartographie-interactive-de-la-temp-rature-de-l-air-au-B-nin-du-02-au-08-mars-/" target="_blank" rel="noopener"><b>Température de l’air au Bénin, 2 au 8 mars</b><span>Ouvrir la carte →</span></a><a class="vive" href="https://mariobalogoun67-lab.github.io/Projet/" target="_blank" rel="noopener"><b>Biodiversité et aires protégées du Bénin</b><span>Ouvrir la carte →</span></a><a class="vive" href="https://mariobalogoun67-lab.github.io/Carte_R-partition-_de_la_population_par_d-partement_au_B-nin/" target="_blank" rel="noopener"><b>Population par département au Bénin</b><span>Ouvrir la carte →</span></a><a class="vive" href="https://mariobalogoun67-lab.github.io/Cartes-medias-B-nin/" target="_blank" rel="noopener"><b>Les médias au Bénin</b><span>Ouvrir la carte →</span></a>
 <h2 id="question">Quelle est votre question ?</h2>
 <p>Touchez-en une : la demande se prépare pour vous.</p>
 <div class="filtres questions">
@@ -137,7 +139,7 @@ dialog[open]{animation:pop .3s ease-out}
 <h2>Comment commander ?</h2>
 <ol class="cours"><li><b>Votre demande</b>Vous décrivez la carte souhaitée.</li><li><b>Tarif</b>Le prix fixe s’affiche dans le formulaire de commande.</li><li><b>Réalisation</b>Nous préparons les données et concevons la carte.</li><li><b>Livraison</b>Vous recevez votre carte, prête à imprimer ou à partager.</li></ol>
 <h2 id="paiement">Moyens de paiement</h2>
-<div class="domaines"><span>MTN MoMo : 01 56 05 53 33</span><span>Moov Money : 01 55 13 26 89</span></div>
+<div class="domaines"><span class="reseau" style="background:#ffcc00;color:#111"><img src="mtn.png" alt="" onerror="this.remove()">MTN MoMo</span><span class="reseau" style="background:#0057a8;color:#fff"><img src="moov.png" alt="" onerror="this.remove()">Moov Money</span></div>
 <p>50 % à la commande, le solde à la livraison. Le paiement de l’acompte se fait au moment de la commande.</p>
 <h2 id="commander">Commander une carte</h2>
 <p>Remplissez la demande, payez l’acompte, puis envoyez votre commande. Livraison en 3 à 5 jours, 2 retouches incluses, 50 % à la commande et le solde à la livraison.</p>
@@ -240,12 +242,11 @@ document.getElementById('plogo').src=document.querySelector('.hero h1 img').src;
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile,sendEmailVerification} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeAuth,inMemoryPersistence,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile,sendEmailVerification} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCoWw9HR9CA1faqVXCGT4HSqwIaCLiQaoM",authDomain:"riocarto-1307f.firebaseapp.com",projectId:"riocarto-1307f",storageBucket:"riocarto-1307f.firebasestorage.app",messagingSenderId:"358048074230",appId:"1:358048074230:web:1f4201adec54600b67dfd7"});
-const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+const auth=initializeAuth(app,{persistence:inMemoryPersistence}),db=getFirestore(app),$=id=>document.getElementById(id);
 let creer=false,visite=false;
-try{visite=sessionStorage.getItem('visite')==='1'}catch(e){}
 $('plogo').src=document.querySelector('.hero h1 img').src;
 const lien=document.createElement('a');lien.href='#';document.querySelector('nav').appendChild(lien);
 function mode(c){creer=c;$('plus-infos').hidden=!c;$('tcr').classList.toggle('on',c);$('tco').classList.toggle('on',!c);$('pok').textContent=c?'Créer mon compte':'Se connecter';$('pmsg').textContent=''}
@@ -267,15 +268,15 @@ else await signInWithEmailAndPassword(auth,mail,mdp);
 $('pmsg').textContent=''}catch(e){dire(e)}
 $('pok').disabled=false};
 auth.languageCode='fr';
-$('confirme').onclick=async()=>{await auth.currentUser.reload();if(auth.currentUser.emailVerified)location.reload();else $('pmsg').textContent='Pas encore confirmé. Touchez d’abord le lien reçu.'};
+$('confirme').onclick=async()=>{await auth.currentUser.reload();if(auth.currentUser.emailVerified){document.body.classList.remove('invite');$('attente').hidden=true;fermerPorte()}else $('pmsg').textContent='Pas encore confirmé. Touchez d’abord le lien reçu.'};
 $('renvoi').onclick=()=>sendEmailVerification(auth.currentUser).then(()=>$('pmsg').textContent='E-mail renvoyé.').catch(dire);
 $('poubli').onclick=async()=>{const m=$('pmail').value.trim();if(!m){$('pmsg').textContent='Écrivez d’abord votre e-mail.';return}
 try{await sendPasswordResetEmail(auth,m);$('pmsg').textContent='Si un compte existe, un e-mail vient d’être envoyé.'}catch(e){dire(e)}};
 onAuthStateChanged(auth,async u=>{
 lien.textContent=u?'Se déconnecter':'Se connecter';const ok=!!(u&&u.emailVerified);document.body.classList.toggle('invite',!ok);
 $('attente').hidden=!u||ok;
-if(u&&!ok){$('porte').hidden=visite;$('pmsg').textContent='Un e-mail de confirmation a été envoyé à '+u.email+'. Touchez le lien (voyez aussi les spams).';return}
-if(ok||visite)fermerPorte();else $('porte').hidden=false;
+if(u&&!ok){$('porte').hidden=false;$('pmsg').textContent='Un e-mail de confirmation a été envoyé à '+u.email+'. Touchez le lien (voyez aussi les spams).';return}
+if(ok)fermerPorte();else if(!visite)$('porte').hidden=false;
 if(!u)return;
 $('pmdp').value='';
 if(u.displayName)$('nom').value=u.displayName;
@@ -341,9 +342,9 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribu
 <pre id="recap"></pre>
 <div class="prixbox"><span>Acompte (50 %)</span><output id="acompte"></output></div>
 <div id="payer">
-<p>Envoyez l’acompte à l’un de ces numéros, puis indiquez la référence reçue.</p>
-<div class="num"><span><b>MTN MoMo</b><br>01 56 05 53 33</span><button data-num="0156055333">Copier</button></div>
-<div class="num"><span><b>Moov Money</b><br>01 55 13 26 89</span><button data-num="0155132689">Copier</button></div>
+<p>Choisissez votre réseau, copiez le numéro, envoyez l’acompte puis indiquez la référence reçue.</p>
+<div class="num"><span class="reseau" style="background:#ffcc00;color:#111"><img src="mtn.png" alt="" onerror="this.remove()">MTN MoMo</span><button data-num="0156055333">Copier le numéro</button></div>
+<div class="num"><span class="reseau" style="background:#0057a8;color:#fff"><img src="moov.png" alt="" onerror="this.remove()">Moov Money</span><button data-num="0155132689">Copier le numéro</button></div>
 <label>Moyen utilisé<select id="qm"><option>MTN MoMo</option><option>Moov Money</option></select></label>
 <label>Référence de la transaction<input id="qr"></label>
 </div>
@@ -369,5 +370,7 @@ t+=`\nAcompte : ${$('acompte').textContent}\nMoyen : ${$('qm').value}\nRéféren
 $('qmsg').textContent='Votre messagerie s’ouvre : envoyez l’e-mail pour valider la commande. Sinon, écrivez à riocarto.riocarto@gmail.com.';
 location.href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('Commande de carte')+'&body='+encodeURIComponent(t)}})();
 </script>
+<style>.reseau{display:inline-flex!important;align-items:center;gap:8px;font-weight:700;border:0!important;border-radius:30px;padding:8px 16px}.reseau img{height:36px;border-radius:6px}
+.vive{display:block;margin:10px 0;padding:14px 16px;border:1px solid var(--trait);border-radius:14px;background:var(--carte);text-decoration:none}.vive b{display:block;color:var(--encre)}</style>
 </body>
 </html>
