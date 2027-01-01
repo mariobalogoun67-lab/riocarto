@@ -1,1 +1,95 @@
+<section class="card" id="domaines">
+  <h2>Quelle est votre question ?</h2>
+  <p style="margin:0;color:var(--muted);">Touchez une question pour préremplir la demande :</p>
+  <div class="chips">
+    <button class="chip" type="button" data-q="Où l'eau risque-t-elle de monter ?">Où l'eau risque-t-elle de monter ?</button>
+    <button class="chip" type="button" data-q="La végétation recule-t-elle ?">La végétation recule-t-elle ?</button>
+    <button class="chip" type="button" data-q="Où vivent les habitants ?">Où vivent les habitants ?</button>
+    <button class="chip" type="button" data-q="Où se situe ma zone d'étude ?">Où se situe ma zone d'étude ?</button>
+  </div>
+</section>
 
+<section class="card" id="tarifs">
+  <h2>Grille tarifaire (FCFA)</h2>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Niveau</th>
+          <th>Exemples de cartes</th>
+          <th>Étudiants</th>
+          <th>Pros / Structures</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Base & localisation</strong></td>
+          <td>Situation, limites administratives, stations de suivi</td>
+          <td>8 000 – 13 000 FCFA</td>
+          <td>13 000 – 18 000 FCFA</td>
+        </tr>
+        <tr>
+          <td><strong>2. Thématique simple</strong></td>
+          <td>Population, altitudes / MNT simple, précipitations, températures</td>
+          <td>13 000 – 23 000 FCFA</td>
+          <td>18 000 – 28 000 FCFA</td>
+        </tr>
+        <tr>
+          <td><strong>3. Technique & télédétection</strong></td>
+          <td>Occupation du sol, bassins versants, indices spectraux (NDVI, NDWI, NDBI, NBR...)</td>
+          <td>23 000 – 38 000 FCFA</td>
+          <td>28 000 – 43 000 FCFA</td>
+        </tr>
+        <tr>
+          <td><strong>4. Avancée / multi-variables</strong></td>
+          <td>Cartes bivariées / bioclimatiques, séries multi-cartes, 3D, web</td>
+          <td>38 000 – 63 000+ FCFA</td>
+          <td>43 000 – 68 000+ FCFA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="galerie">
+  <h2>Aperçu du catalogue</h2>
+  <div class="grid">
+    <div class="map-item"><strong>Occupation du sol (2025)</strong><span>Bénin — Sentinel-2</span></div>
+    <div class="map-item"><strong>Température & pluie (BIO1 / BIO12)</strong><span>Côte d'Ivoire — CHELSA</span></div>
+    <div class="map-item"><strong>Réseau hydrographique (Strahler)</strong><span>Bénin, Botswana, Maroc</span></div>
+    <div class="map-item"><strong>Indice NBR (Pendjari)</strong><span>Bénin — Landsat 8/9</span></div>
+    <div class="map-item"><strong>Densité & population</strong><span>Donga, Collines, Adjarra</span></div>
+    <div class="map-item"><strong>Forêt classée de la Lama</strong><span>Bénin — Noyau central</span></div>
+  </div>
+</section>
+
+<section class="card" id="commander">
+  <h2>Commander une carte</h2>
+  <p style="color:var(--muted);">Livraison en 3 à 5 jours, 2 retouches incluses, 50 % à la commande et le solde à la livraison.</p>
+  <form id="orderForm" class="form-grid">
+    <div>
+      <label for="nom">Votre nom</label>
+      <input id="nom" name="nom" required placeholder="Ex. Koffi Mensah" />
+    </div>
+    <div>
+      <label for="profil">Vous êtes</label>
+      <select id="profil" name="profil">
+        <option value="etudiant">Étudiant(e)</option>
+        <option value="pro">Professionnel / Structure</option>
+      </select>
+    </div>
+    <div>
+      <label for="typeCarte">Type de carte</label>
+      <select id="typeCarte" name="typeCarte">
+        <option value="base">Base & localisation</option>
+        <option value="simple">Thématique simple</option>
+        <option value="tech">Technique & télédétection</option>
+        <option value="avance">Avancée / multi-variables</option>
+      </select>
+    </div>
+    <div>
+      <label for="delai">Délai souhaité</label>
+      <input id="delai" name="delai" value="3 à 5 jours" />
+    </div>
+    <div style="grid-column:1 / -1;">
+      <label for="zone">Zone et thème de la carte</label>
