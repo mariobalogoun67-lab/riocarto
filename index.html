@@ -139,7 +139,7 @@ dialog[open]{animation:pop .3s ease-out}
 <h2>Comment commander ?</h2>
 <ol class="cours"><li><b>Votre demande</b>Vous décrivez la carte souhaitée.</li><li><b>Tarif</b>Le prix fixe s’affiche dans le formulaire de commande.</li><li><b>Réalisation</b>Nous préparons les données et concevons la carte.</li><li><b>Livraison</b>Vous recevez votre carte, prête à imprimer ou à partager.</li></ol>
 <h2 id="commander">Commander une carte</h2>
-<p>Remplissez la demande, payez l’acompte, puis envoyez votre commande. Livraison en 3 à 5 jours, 2 retouches incluses, 50 % à la commande et 50 % à la livraison.</p>
+<p>Remplissez la demande, payez l’acompte, puis envoyez votre commande. Livraison en 3 à 5 jours, 2 retouches incluses, 50 % à la commande et 50 % à la livraison. Vous pouvez aussi payer la totalité (100 %) dès la commande.</p>
 <label>Votre nom<input id="nom"></label>
 <label>Vous êtes<select id="qui"><option>Étudiant(e)</option><option>ONG</option><option>Bureau d’études</option><option>Mairie</option><option>Autre</option></select></label>
 <label>Type de carte<select id="type"><option value="">Choisissez…</option><option value="8000">Carte de localisation</option><option value="11000">Répartition de la population</option><option value="11000">Altitudes (élévation)</option><option value="13000">Température</option><option value="13000">Précipitations</option><option value="15000">Bassin versant et réseau hydrographique</option><option value="18000">Indice spectral (NDVI, NDWI, NDBI, NDSI…)</option><option value="23000">Occupation du sol</option><option value="23000">Carte bivariée ou bioclimatique</option><option value="28000">Rendu 3D</option><option value="autre">Autre (à préciser)</option></select></label>
@@ -156,8 +156,8 @@ dialog[open]{animation:pop .3s ease-out}
 <textarea id="sortie" rows="6" hidden readonly aria-label="Votre demande"></textarea>
 <h3>Signaler mon paiement</h3>
 <label>Carte commandée<input id="pc"></label>
-<label>Paiement<select id="pt"><option>Acompte de 50 %</option><option>Solde de 50 %</option></select></label>
-<label>Moyen de paiement<select id="pm"><option>MTN Mobile Money</option><option>Moov Money</option></select></label>
+<label>Paiement<select id="pt"><option>Acompte de 50 %</option><option>Solde de 50 %</option><option>Paiement total (100 %)</option></select></label>
+<label>Moyen de paiement<select id="pm"><option>MTN Mobile Money</option><option>Moov Money</option><option>Virement bancaire</option></select></label>
 <label>Montant envoyé (FCFA)<input id="pa" inputmode="numeric"></label>
 <label>Référence de la transaction<input id="pr"></label>
 <p><button class="plein" id="signaler">Envoyer l’avis de paiement</button></p>
@@ -339,11 +339,13 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribu
 <button id="retour">← Retour</button>
 <h2>Paiement de la commande</h2>
 <pre id="recap"></pre>
-<div class="prixbox"><span>Acompte (50 %)</span><output id="acompte"></output></div>
+<label>Formule<select id="formule"><option value="0.5">Acompte de 50 %</option><option value="1">Paiement total (100 %)</option></select></label>
+<div class="prixbox"><span>À payer</span><output id="acompte"></output></div>
 <div id="payer">
-<p>Choisissez votre réseau, copiez le numéro, envoyez l’acompte puis indiquez la référence reçue.</p>
+<p>Choisissez votre réseau, copiez le numéro, envoyez le montant puis indiquez la référence reçue.</p>
 <div class="num"><span class="reseau" style="background:#ffcc00;color:#111"><img src="mtn.png" alt="" onerror="this.remove()">MTN MoMo</span><button data-num="0156055333">Copier le numéro</button></div>
 <div class="num"><span class="reseau" style="background:#0057a8;color:#fff"><img src="moov.png" alt="" onerror="this.remove()">Moov Money</span><button data-num="0155132689">Copier le numéro</button></div>
+<div class="num"><span class="reseau" style="background:#0b3a66;color:#fff">Virement bancaire (Ecobank)</span><button type="button" id="cbank">Copier le numéro</button></div>
 <label>Moyen de paiement<select id="qm"><option>MTN MoMo</option><option>Moov Money</option><option>Virement bancaire</option></select></label>
 <p id="banque" hidden>Les coordonnées bancaires vous sont envoyées par e-mail après réception de la commande.</p>
 <label>Référence de la transaction<input id="qr"></label>
@@ -359,15 +361,15 @@ $('copier').addEventListener('click',()=>{
 if(!$('type').value||!$('nom').value.trim()||!$('besoin').value.trim())return;
 demande=$('sortie').value;$('etat').textContent='';
 const v=+$('type').value,total=v?v+($('qui').selectedIndex===0?0:5000):0;
-$('recap').textContent=demande;$('acompte').textContent=total?(total/2).toLocaleString('fr-FR')+' FCFA':'Après confirmation';
+$('recap').textContent=demande;$('acompte').textContent=total?(total*$('formule').value).toLocaleString('fr-FR')+' FCFA':'Après confirmation';
 $('payer').hidden=!total;$('qmsg').textContent='';paie.classList.remove('sort');paie.hidden=false;paie.scrollTop=0;document.body.style.overflow='hidden'});
 const fermer=()=>{paie.classList.add('sort');document.body.style.overflow='';setTimeout(()=>{paie.hidden=true;paie.classList.remove('sort')},900)};
 $('retour').onclick=fermer;$('qm').onchange=()=>{$('banque').hidden=$('qm').value!=='Virement bancaire'};
 paie.querySelectorAll('[data-num]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.num);b.textContent='Copié'}catch(e){}});
 $('envoyer').onclick=()=>{let t=demande;
-if(!$('payer').hidden&&$('qm').value==='Virement bancaire'){t+='\nAcompte : '+$('acompte').textContent+'\nMoyen : virement bancaire (coordonnées à envoyer)'}
+if(!$('payer').hidden&&$('qm').value==='Virement bancaire'){t+='\nMontant à payer : '+$('acompte').textContent+'\nMoyen : virement bancaire (coordonnées à envoyer)'}
 else if(!$('payer').hidden){if(!$('qr').value.trim()){$('qmsg').textContent='Indiquez la référence de la transaction.';return}
-t+=`\nAcompte : ${$('acompte').textContent}\nMoyen : ${$('qm').value}\nRéférence : ${$('qr').value.trim()}`}
+t+=`\nMontant à payer : ${$('acompte').textContent}\nMoyen : ${$('qm').value}\nRéférence : ${$('qr').value.trim()}`}
 $('qmsg').textContent='Votre messagerie s’ouvre : envoyez l’e-mail pour valider la commande. Sinon, écrivez à riocarto.riocarto@gmail.com.';
 location.href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('Commande de carte')+'&body='+encodeURIComponent(t)}})();
 </script>
@@ -407,7 +409,7 @@ b.innerHTML='<b>Virement vers Ecobank (compte Xpress)</b><br><button type="butto
 b.querySelector('button').onclick=async e=>{try{await navigator.clipboard.writeText(COMPTE_BANCAIRE.trim());e.target.textContent='Copié'}catch(x){e.target.textContent=COMPTE_BANCAIRE.trim()}};
 const s=document.getElementById('envoyer'),av=s.onclick;
 s.onclick=()=>{if(document.getElementById('qm').value==='Virement bancaire'&&!document.getElementById('payer').hidden){const r=document.getElementById('qr').value.trim();if(!r){document.getElementById('qmsg').textContent='Indiquez la référence du virement.';return}
-location.href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('Commande de carte')+'&body='+encodeURIComponent(document.getElementById('recap').textContent+'\nAcompte : '+document.getElementById('acompte').textContent+'\nMoyen : virement bancaire\nRéférence : '+r)}else av()}}
+location.href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('Commande de carte')+'&body='+encodeURIComponent(document.getElementById('recap').textContent+'\nMontant à payer : '+document.getElementById('acompte').textContent+'\nMoyen : virement bancaire\nRéférence : '+r)}else av()}}
 </script>
 <style>
 /* transitions douces */
@@ -441,6 +443,17 @@ const avant=c=>{g.querySelectorAll('article').forEach(a=>a.classList.toggle('ava
 g.addEventListener('pointerover',e=>avant(e.target.closest('article')));
 g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')avant(null)});
 document.addEventListener('pointerdown',e=>{if(!g.contains(e.target))avant(null)})})();
+</script>
+<script>
+(()=>{const $=i=>document.getElementById(i);
+$('formule').onchange=()=>{const v=+$('type').value;if(v)$('acompte').textContent=((v+($('qui').selectedIndex===0?0:5000))*$('formule').value).toLocaleString('fr-FR')+' FCFA'};
+$('cbank').onclick=async e=>{const n=typeof COMPTE_BANCAIRE==='string'?COMPTE_BANCAIRE.trim():'';if(!n){e.target.textContent='Envoyé par e-mail';return}
+$('qm').value='Virement bancaire';$('qm').dispatchEvent(new Event('change'));
+try{await navigator.clipboard.writeText(n);e.target.textContent='Copié'}catch(x){e.target.textContent=n}};
+const g=document.querySelector('.grille');let t;
+const centre=()=>{t=0;const m=innerHeight/2;let c=null,d=innerHeight*.35;g.querySelectorAll('article').forEach(a=>{const r=a.getBoundingClientRect();if(!r.height)return;const e=Math.abs(r.top+r.height/2-m);if(e<d){d=e;c=a}});
+g.querySelectorAll('article').forEach(a=>a.classList.toggle('avant',a===c));g.classList.toggle('focus',!!c)};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(centre)},{passive:true})})();
 </script>
 </body>
 </html>
