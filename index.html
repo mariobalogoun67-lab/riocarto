@@ -253,11 +253,13 @@ function mode(c){creer=c;$('plus-infos').hidden=!c;$('tcr').classList.toggle('on
 $('tco').onclick=()=>mode(false);$('tcr').onclick=()=>mode(true);
 $('pvisite').addEventListener('click',()=>{visite=true});
 const erreurs={'auth/email-already-in-use':'Un compte existe déjà avec cet e-mail.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop court.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/network-request-failed':'Vérifiez votre connexion internet.','auth/too-many-requests':'Trop d’essais. Réessayez plus tard.'};
-const dire=e=>$('pmsg').textContent=erreurs[e.code]||'Une erreur est survenue ('+(e.code||'inconnue')+').';
+const propre=()=>{$('pmsg').classList.remove('rouge');['pmail','pmdp'].forEach(i=>$(i).closest('label').classList.remove('faux'))};
+const dire=e=>{propre();const c=e.code,f=c==='auth/invalid-credential'?['pmail','pmdp']:c==='auth/invalid-email'||c==='auth/email-already-in-use'?['pmail']:c==='auth/weak-password'?['pmdp']:[];f.forEach(i=>$(i).closest('label').classList.add('faux'));$('pmsg').classList.add('rouge');$('pmsg').textContent=erreurs[c]||'Une erreur est survenue ('+(c||'inconnue')+').'};
+['pmail','pmdp'].forEach(i=>$(i).addEventListener('input',propre));
 $('pok').onclick=async()=>{
 const mail=$('pmail').value.trim(),mdp=$('pmdp').value,nom=$('pnom').value.trim(),profil=$('pqui').value;
 if(!mail||!mdp||(creer&&!nom)){$('pmsg').textContent='Remplissez tous les champs.';return}
-$('pok').disabled=true;$('pmsg').textContent='Un instant…';
+propre();$('pok').disabled=true;$('pmsg').textContent='Un instant…';
 try{
 if(creer){const {user}=await createUserWithEmailAndPassword(auth,mail,mdp);
 await updateProfile(user,{displayName:nom});
@@ -273,7 +275,7 @@ $('renvoi').onclick=()=>sendEmailVerification(auth.currentUser).then(()=>$('pmsg
 $('poubli').onclick=async()=>{const m=$('pmail').value.trim();if(!m){$('pmsg').textContent='Écrivez d’abord votre e-mail.';return}
 try{await sendPasswordResetEmail(auth,m);$('pmsg').textContent='Si un compte existe, un e-mail vient d’être envoyé.'}catch(e){dire(e)}};
 onAuthStateChanged(auth,async u=>{
-lien.textContent=u?'Se déconnecter':'Se connecter';const ok=!!(u&&u.emailVerified);document.body.classList.toggle('invite',!ok);
+lien.textContent=u?'Se déconnecter':'Se connecter';const ok=!!(u&&(u.emailVerified||Date.parse(u.metadata.creationTime)<Date.parse('2027-01-02T07:15:00+01:00')));document.body.classList.toggle('invite',!ok);
 $('attente').hidden=!u||ok;
 if(u&&!ok){$('porte').hidden=false;$('pmsg').textContent='Un e-mail de confirmation a été envoyé à '+u.email+'. Touchez le lien (voyez aussi les spams).';return}
 if(ok)fermerPorte();else if(!visite)$('porte').hidden=false;
@@ -282,7 +284,7 @@ $('pmdp').value='';
 if(u.displayName)$('nom').value=u.displayName;
 try{const d=await getDoc(doc(db,'clients',u.uid));if(d.exists()){$('qui').value=d.data().profil;$('qui').dispatchEvent(new Event('change'))}}catch(e){console.error(e)}});
 lien.onclick=async e=>{e.preventDefault();if(auth.currentUser){await signOut(auth);location.reload()}else $('porte').hidden=false};
-document.addEventListener('click',e=>{if(e.target.id==='copier'&&!auth.currentUser?.emailVerified){e.stopPropagation();mode(true);$('porte').hidden=false;$('pmsg').textContent='Créez un compte ou connectez-vous pour commander.'}},true);
+document.addEventListener('click',e=>{if(e.target.id==='copier'&&document.body.classList.contains('invite')){e.stopPropagation();mode(true);$('porte').hidden=false;$('pmsg').textContent='Créez un compte ou connectez-vous pour commander.'}},true);
 </script>
 <style>
 .verrou{display:none;margin:16px 0;padding:18px;border:2px dashed var(--accent);border-radius:14px;text-align:center}
@@ -345,7 +347,8 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribu
 <p>Choisissez votre réseau, copiez le numéro, envoyez l’acompte puis indiquez la référence reçue.</p>
 <div class="num"><span class="reseau" style="background:#ffcc00;color:#111"><img src="mtn.png" alt="" onerror="this.remove()">MTN MoMo</span><button data-num="0156055333">Copier le numéro</button></div>
 <div class="num"><span class="reseau" style="background:#0057a8;color:#fff"><img src="moov.png" alt="" onerror="this.remove()">Moov Money</span><button data-num="0155132689">Copier le numéro</button></div>
-<label>Moyen utilisé<select id="qm"><option>MTN MoMo</option><option>Moov Money</option></select></label>
+<label>Moyen utilisé<select id="qm"><option>MTN MoMo</option><option>Moov Money</option><option>Virement bancaire</option></select></label>
+<p id="banque" hidden>Les coordonnées bancaires vous sont envoyées par e-mail après réception de la commande.</p>
 <label>Référence de la transaction<input id="qr"></label>
 </div>
 <p><button class="plein" id="envoyer">Envoyer ma commande</button></p>
@@ -353,7 +356,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribu
 </div></div>
 <script>
 (()=>{const $=i=>document.getElementById(i),paie=$('paie');let demande='';
-document.querySelector('#porte').insertAdjacentHTML('afterbegin','<div class="ciel"><div class="sat"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/1/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/1/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/1/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/2/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/2/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/2/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/3/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/3/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/3/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/4/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/4/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/4/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/5/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/5/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/5/5.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/6/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/6/4.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/3/6/5.jpeg"></div><img class="f f1" alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/6/26/37.jpeg"><img class="f f2" alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/6/35/40.jpeg"><img class="f f3" alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/6/30/32.jpeg"><img class="f f4" alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/6/32/23.jpeg"><svg class="n a" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 14 44 60 30 50 16 60Z"/><text x="30" y="11">N</text></svg><svg class="n b" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 14 44 60 30 50 16 60Z"/><text x="30" y="11">N</text></svg><svg class="e globe" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><ellipse cx="50" cy="50" rx="22" ry="46"/><path d="M4 50H96M50 4V96M12 25Q50 40 88 25M12 75Q50 60 88 75"/></svg><svg class="e pin" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 54C8 36 3 28 3 19a17 17 0 0 1 34 0c0 9-5 17-17 35Z"/><circle cx="20" cy="19" r="6"/></svg><svg class="e echelle" viewBox="0 0 110 30" aria-hidden="true"><path d="M5 14h100v8H5zM55 14v8"/><path class="plein-e" d="M5 14h50v8H5z"/><text x="1" y="10">0</text><text x="42" y="10">50</text><text x="82" y="10">100 km</text></svg><svg class="e legende" viewBox="0 0 70 70" aria-hidden="true"><rect x="1" y="1" width="68" height="68" rx="6"/><path class="plein-e" d="M10 12h12v10H10z"/><path d="M10 30h12v10H10zM10 48h12v10H10zM30 17h30M30 35h30M30 53h30"/></svg><span class="credit">Images satellites : NASA GIBS</span></div>');
+document.querySelector('#porte').insertAdjacentHTML('afterbegin','<div class="ciel"><div class="monde-fond"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/0/0.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/0/1.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/0/2.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/0/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/1/0.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/1/1.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/1/2.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/1/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/2/0.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/2/1.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/2/2.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/2/3.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/3/0.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/3/1.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/3/2.jpeg"><img alt="" src="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/2/3/3.jpeg"></div><span class="credit">Image : NASA GIBS</span></div>');
 document.querySelector('#porte .pfond')?.remove();
 $('copier').addEventListener('click',()=>{
 if(!$('type').value||!$('nom').value.trim()||!$('besoin').value.trim())return;
@@ -362,10 +365,11 @@ const v=+$('type').value,total=v?v+($('qui').selectedIndex===0?0:5000):0;
 $('recap').textContent=demande;$('acompte').textContent=total?(total/2).toLocaleString('fr-FR')+' FCFA':'Après confirmation';
 $('payer').hidden=!total;$('qmsg').textContent='';paie.classList.remove('sort');paie.hidden=false;paie.scrollTop=0;document.body.style.overflow='hidden'});
 const fermer=()=>{paie.classList.add('sort');document.body.style.overflow='';setTimeout(()=>{paie.hidden=true;paie.classList.remove('sort')},600)};
-$('retour').onclick=fermer;
+$('retour').onclick=fermer;$('qm').onchange=()=>{$('banque').hidden=$('qm').value!=='Virement bancaire'};
 paie.querySelectorAll('[data-num]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.num);b.textContent='Copié'}catch(e){}});
 $('envoyer').onclick=()=>{let t=demande;
-if(!$('payer').hidden){if(!$('qr').value.trim()){$('qmsg').textContent='Indiquez la référence de la transaction.';return}
+if(!$('payer').hidden&&$('qm').value==='Virement bancaire'){t+='\nAcompte : '+$('acompte').textContent+'\nMoyen : virement bancaire (coordonnées à envoyer)'}
+else if(!$('payer').hidden){if(!$('qr').value.trim()){$('qmsg').textContent='Indiquez la référence de la transaction.';return}
 t+=`\nAcompte : ${$('acompte').textContent}\nMoyen : ${$('qm').value}\nRéférence : ${$('qr').value.trim()}`}
 $('qmsg').textContent='Votre messagerie s’ouvre : envoyez l’e-mail pour valider la commande. Sinon, écrivez à riocarto.riocarto@gmail.com.';
 location.href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('Commande de carte')+'&body='+encodeURIComponent(t)}})();
@@ -377,5 +381,20 @@ location.href='mailto:riocarto.riocarto@gmail.com?subject='+encodeURIComponent('
 .e text{fill:#fff;stroke:none;font:600 9px sans-serif}.e .plein-e{fill:#fff}
 .e.globe{width:96px;left:4%;top:24%}.e.pin{width:34px;right:10%;top:34%;animation-delay:-2s;stroke:#f0ac4c}
 .e.echelle{width:130px;left:6%;bottom:24%;animation-delay:-4s}.e.legende{width:70px;right:5%;bottom:22%;animation-delay:-1s}</style>
+<style>#porte{background:#071c31}.monde-fond{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100vw,100vh);display:grid;grid-template-columns:repeat(4,1fr);opacity:.45}
+#porte .monde-fond img{width:100%;margin:0;display:block}
+#porte label.faux{color:#c81e1e;font-weight:600}#porte label.faux input{border:2px solid #c81e1e;color:#c81e1e}#pmsg.rouge{color:#c81e1e;font-weight:600}</style>
+<style>#vue{width:100%;height:70vh;min-height:420px;border:1px solid var(--trait);border-radius:14px;background:#fff}
+.barre{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.vive.actif{border:2px solid var(--accent)}</style>
+<script>
+(()=>{const liens=[...document.querySelectorAll('a.vive')];if(!liens.length)return;
+const zone=document.createElement('div');zone.hidden=true;
+zone.innerHTML='<div class="barre"><button type="button">← Carte du monde</button><a target="_blank" rel="noopener">Plein écran</a></div><iframe id="vue" title="Carte interactive"></iframe>';
+const monde=document.getElementById('monde')||document.getElementById('carte');monde.before(zone);
+const vue=zone.querySelector('iframe');
+liens.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();liens.forEach(x=>x.classList.toggle('actif',x===a));
+vue.src=a.href;zone.querySelector('a').href=a.href;zone.hidden=false;monde.style.display='none';zone.scrollIntoView({behavior:'smooth'})}));
+zone.querySelector('button').onclick=()=>{zone.hidden=true;vue.removeAttribute('src');monde.style.display='';liens.forEach(x=>x.classList.remove('actif'))}})();
+</script>
 </body>
 </html>
